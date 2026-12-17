@@ -26,7 +26,7 @@ var BANKS = {
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile("Index")
-    .setTitle("四家銀行匯率")
+    .setTitle("EMC exchange rate")
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
