@@ -142,18 +142,203 @@ const refreshBtn = document.querySelector("#refresh");
 const banner = document.querySelector("#banner");
 const onThisComputer = location.hostname === "127.0.0.1" || location.hostname === "localhost";
 
-function githubWorkflowUrl() {
-  const host = location.hostname;
-  if (!host.endsWith(".github.io")) return "";
-  const owner = host.slice(0, -".github.io".length);
-  const parts = location.pathname.split("/").filter(Boolean);
-  const repo = parts.length ? parts[0] : owner + ".github.io";
-  return "https://github.com/" + owner + "/" + repo + "/actions/workflows/update-rates.yml";
+const boardSources = {
+  cathay: {
+    name: "國泰世華銀行",
+    basis: "即期",
+    url: "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
+    html: true
+  },
+  esun: {
+    name: "玉山銀行",
+    basis: "即期",
+    url: "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
+    html: true
+  },
+  sinopac: {
+    name: "永豐銀行",
+    basis: "匯款（即期）",
+    url: "https://mma.sinopac.com/ws/share/rate/ws_exchange.ashx",
+    page: "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
+    html: false
+  },
+  first: {
+    name: "第一銀行",
+    basis: "即期",
+    url: "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none",
+    html: true
+  }
+};
+const savedKey = "fx-board-snapshot";
+let currentData = null;
+let refreshing = false;
+
+function round6(value) {
+  return Math.round(Number(value) * 1e6) / 1e6;
+}
+
+function quote(buy, sell) {
+  buy = Number(buy);
+  sell = Number(sell);
+  if (!(buy > 0) || !(sell > 0)) throw new Error("牌告價格不合理（買入 " + buy + "、賣出 " + sell + "）");
+  return { buy: round6(buy), sell: round6(sell), mid: round6((buy + sell) / 2) };
+}
+
+function cross(eur, usd) {
+  return {
+    buy: round6(eur.buy / usd.sell),
+    sell: round6(eur.sell / usd.buy),
+    mid: round6(((eur.buy + eur.sell) / 2) / ((usd.buy + usd.sell) / 2))
+  };
+}
+
+function convertBoardTime(raw) {
+  const text = String(raw).replace(/\s+/g, " ").trim();
+  const found = text.match(/(\d{4})\s*[年/\-.]\s*(\d{1,2})\s*[月/\-.]\s*(\d{1,2})\s*日?\s+(\d{1,2}:\d{2}(?::\d{2})?)/);
+  if (!found) return text;
+  const clock = found[4].length > 5 ? found[4] : found[4] + ":00";
+  const pad = function (n) { return String(Number(n)).padStart(2, "0"); };
+  return found[1] + "-" + pad(found[2]) + "-" + pad(found[3]) + " " + clock;
+}
+
+function taipeiNow() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Taipei",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+  const get = function (type) { return parts.find(function (part) { return part.type === type; }).value; };
+  let hour = get("hour");
+  if (hour === "24") hour = "00";
+  return {
+    date: get("year") + "-" + get("month") + "-" + get("day"),
+    clock: hour + ":" + get("minute") + ":" + get("second"),
+    hour: Number(hour)
+  };
+}
+
+function addDays(date, days) {
+  const bits = date.split("-").map(Number);
+  const next = new Date(Date.UTC(bits[0], bits[1] - 1, bits[2] + days));
+  return next.toISOString().slice(0, 10);
+}
+
+function nextLabel(now, scheduledDate) {
+  if (now.hour < 9) return now.date + " 09:00";
+  if (scheduledDate === now.date) return addDays(now.date, 1) + " 09:00";
+  return now.date + " 09:00";
+}
+
+function bankResult(id, quotedAt, usd, eur) {
+  const meta = boardSources[id];
+  return {
+    id: id,
+    name: meta.name,
+    basis: meta.basis,
+    sourceUrl: meta.page || meta.url,
+    quotedAt: quotedAt,
+    error: null,
+    pairs: { "USD/NTD": usd, "EUR/NTD": eur, "EUR/USD": cross(eur, usd) }
+  };
+}
+
+function parseCathay(html) {
+  const time = html.match(/資料時間 Board time：<\/span>\s*<span>([^<]+)<\/span>/);
+  if (!time) throw new Error("找不到國泰世華牌告時間");
+  function spot(label) {
+    const found = html.match(new RegExp("cubre-m-currency__name\">\\s*" + label + "\\s*</div>[\\s\\S]{0,2500}?即期匯率[\\s\\S]{0,600}?<div>([\\d.]+)</div>[\\s\\S]{0,250}?<div>([\\d.]+)</div>"));
+    if (!found) throw new Error("找不到國泰世華 " + label + " 即期匯率");
+    return quote(found[1], found[2]);
+  }
+  return bankResult("cathay", convertBoardTime(time[1]), spot("美元USD"), spot("歐元EUR"));
+}
+
+function parseEsun(html) {
+  const time = html.match(/id="dataTime">([^<]+)</);
+  if (!time) throw new Error("找不到玉山牌告時間");
+  function spot(code) {
+    const found = html.match(new RegExp("class=\"[^\"]*\\b" + code + "\\b[^\"]*currency\"[\\s\\S]{0,3500}?class=\"BBoardRate\">([\\d.]+)</div>[\\s\\S]{0,300}?class=\"SBoardRate\">([\\d.]+)</div>"));
+    if (!found) throw new Error("找不到玉山 " + code + " 即期匯率");
+    return quote(found[1], found[2]);
+  }
+  return bankResult("esun", convertBoardTime(time[1]), spot("USD"), spot("EUR"));
+}
+
+function parseSinopac(raw) {
+  const time = raw.match(/報價時間：(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})/);
+  if (!time) throw new Error("找不到永豐報價時間");
+  function row(code) {
+    const found = raw.match(new RegExp("\"DataValue2\":\"([\\d.]+)\",\"DataValue3\":\"([\\d.]+)\",\"DataValue4\":\"" + code + "\""));
+    if (!found) throw new Error("永豐牌告缺少" + code);
+    return quote(found[1], found[2]);
+  }
+  return bankResult("sinopac", convertBoardTime(time[1]), row("USD"), row("EUR"));
+}
+
+function parseFirst(html) {
+  const time = html.match(/(?:Effective Date of Data|資料生效日期)[\s\S]{0,24}?(\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}:\d{2})/);
+  if (!time) throw new Error("找不到第一銀行牌告時間");
+  function spot(code) {
+    const found = html.match(new RegExp("alt=\"[^\"]*" + code + "[^\"]*\"[\\s\\S]{0,2500}?(?:Spot|即期)</td>[\\s\\S]{0,600}?(\\d+\\.\\d+)[\\s\\S]{0,400}?(\\d+\\.\\d+)"));
+    if (!found) throw new Error("找不到第一銀行 " + code + " 即期匯率");
+    return quote(found[1], found[2]);
+  }
+  return bankResult("first", convertBoardTime(time[1]), spot("USD"), spot("EUR"));
+}
+
+async function readBoard(url, asHtml) {
+  const res = await fetch("https://r.jina.ai/" + url, {
+    cache: "no-store",
+    headers: asHtml
+      ? { "X-Return-Format": "html", Accept: "text/html" }
+      : { Accept: "text/plain" }
+  });
+  if (!res.ok) throw new Error("讀取失敗 " + res.status);
+  const text = await res.text();
+  if (!text || text.length < 40) throw new Error("回傳內容是空的");
+  return text;
+}
+
+async function fetchBank(id) {
+  const meta = boardSources[id];
+  const text = await readBoard(meta.url, meta.html);
+  if (id === "cathay") return parseCathay(text);
+  if (id === "esun") return parseEsun(text);
+  if (id === "sinopac") return parseSinopac(text);
+  if (id === "first") return parseFirst(text);
+  throw new Error("未知銀行 " + id);
+}
+
+function keptBank(id) {
+  const previous = currentData && currentData.banks;
+  if (!previous) return null;
+  return previous.find(function (bank) { return bank.id === id && bank.pairs; }) || null;
+}
+
+function readSaved() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(savedKey) || "null");
+    if (!saved || !saved.fetchedAt || !saved.banks) return null;
+    return saved;
+  } catch (err) {
+    return null;
+  }
+}
+
+function isNewer(left, right) {
+  if (!left || !left.fetchedAt) return false;
+  if (!right || !right.fetchedAt) return true;
+  return left.fetchedAt > right.fetchedAt;
 }
 
 document.querySelector("#intro").textContent = onThisComputer
   ? "國泰世華、玉山、永豐、第一銀行的美元與歐元牌告。這台電腦開著、而且程式視窗沒關時，每天台北時間 9 點會自動抓。其他時間按「更新匯率」才會重抓。"
-  : "國泰世華、玉山、永豐、第一銀行的美元與歐元牌告。這個頁面放在 GitHub 上，電腦不用開著也能看。每天台北時間 9 點會自動更新。";
+  : "國泰世華、玉山、永豐、第一銀行的美元與歐元牌告。按「更新匯率」會立刻重抓。每天台北時間 9 點也會自動更新一次。";
 
 function money(value, digits) {
   const n = Number(value);
@@ -215,40 +400,106 @@ function publishedUrl() {
   return "data/latest.json?t=" + Date.now();
 }
 
-refreshBtn.addEventListener("click", async function () {
-  if (!onThisComputer) {
-    banner.style.display = "block";
-    banner.textContent = "已打開 GitHub。登入後按右上角 Run workflow，大約一分鐘後這頁會自己換成新資料。";
-    const githubWorkflow = githubWorkflowUrl();
-    if (!githubWorkflow) {
-      banner.textContent = "線上版只能看已發布的牌告。要立刻重抓，請到這個專案的 GitHub Actions 執行 Update rates。";
-      return;
+function remember(data) {
+  currentData = data;
+  try { localStorage.setItem(savedKey, JSON.stringify(data)); } catch (err) {}
+}
+
+async function refreshPublished() {
+  const now = taipeiNow();
+  const banks = await Promise.all(["cathay", "esun", "sinopac", "first"].map(async function (id) {
+    try {
+      return await fetchBank(id);
+    } catch (err) {
+      const kept = keptBank(id);
+      const message = err && err.message ? err.message : String(err);
+      if (kept) {
+        return Object.assign({}, kept, { error: "這次更新失敗，以下仍是上次成功的牌告。" + message });
+      }
+      const meta = boardSources[id];
+      return {
+        id: id,
+        name: meta.name,
+        basis: meta.basis,
+        sourceUrl: meta.page || meta.url,
+        quotedAt: null,
+        error: message,
+        pairs: null
+      };
     }
-    window.open(githubWorkflow, "_blank", "noopener");
-    return;
+  }));
+  const freshCount = banks.filter(function (bank) { return !bank.error; }).length;
+  let scheduled = currentData && currentData.lastScheduledDate;
+  if (freshCount > 0 && now.hour >= 9) scheduled = now.date;
+  const snapshot = {
+    fetchedAt: now.date + " " + now.clock,
+    trigger: "manual",
+    lastScheduledDate: scheduled || null,
+    nextAutoUpdate: nextLabel(now, scheduled || null),
+    banks: banks,
+    empty: false
+  };
+  remember(snapshot);
+  render(snapshot);
+  const failed = banks.filter(function (bank) { return bank.error; });
+  if (failed.length) {
+    banner.style.display = "block";
+    banner.textContent = failed.length + " 家銀行這次沒有抓到新牌告，表格裡會保留上次成功的數字。";
+  } else {
+    banner.style.display = "none";
   }
+}
+
+async function loadPublished() {
+  const res = await fetch(publishedUrl(), { cache: "no-store" });
+  if (!res.ok) throw new Error("伺服器回應 " + res.status);
+  const published = await res.json();
+  const saved = readSaved();
+  const chosen = isNewer(saved, published) ? saved : published;
+  currentData = chosen;
+  render(chosen);
+}
+
+refreshBtn.addEventListener("click", async function () {
+  if (refreshing) return;
+  refreshing = true;
   refreshBtn.disabled = true;
   refreshBtn.textContent = "更新中…";
+  banner.style.display = "none";
   try {
-    await load("/api/refresh");
+    if (onThisComputer) await load("/api/refresh");
+    else await refreshPublished();
   } catch (err) {
     banner.style.display = "block";
     banner.textContent = "更新失敗：" + err.message;
   } finally {
+    refreshing = false;
     refreshBtn.disabled = false;
     refreshBtn.textContent = "更新匯率";
   }
 });
 
-const firstUrl = onThisComputer ? "/api/rates" : publishedUrl();
-load(firstUrl).catch(function (err) {
+(onThisComputer ? load("/api/rates") : loadPublished()).catch(function (err) {
   document.querySelector("#fetched").textContent = "讀取失敗";
   banner.style.display = "block";
   banner.textContent = "讀不到匯率服務：" + err.message;
 });
 
 setInterval(function () {
-  load(onThisComputer ? "/api/rates" : publishedUrl()).catch(function () {});
+  if (refreshing) return;
+  if (onThisComputer) {
+    load("/api/rates").catch(function () {});
+    return;
+  }
+  fetch(publishedUrl(), { cache: "no-store" }).then(function (res) {
+    if (!res.ok) return null;
+    return res.json();
+  }).then(function (published) {
+    if (published && isNewer(published, currentData)) {
+      currentData = published;
+      render(published);
+    }
+  }).catch(function () {});
 }, 60000);
 </script>
 </body>
