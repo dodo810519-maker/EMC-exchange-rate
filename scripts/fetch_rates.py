@@ -190,6 +190,36 @@ def next_label(now, scheduled_date):
     return today + " 09:00"
 
 
+def day_sells(banks):
+    sells = {}
+    for bank in banks:
+        pairs = bank.get("pairs") or {}
+        if not pairs:
+            continue
+        row = {}
+        for key in ("EUR/USD", "EUR/NTD", "USD/NTD"):
+            pair = pairs.get(key) or {}
+            sell = pair.get("sell")
+            if sell:
+                row[key] = sell
+        if row:
+            sells[bank["id"]] = row
+    return sells
+
+
+def append_history(previous, fetched_at, banks):
+    date = fetched_at[:10]
+    history = [
+        row for row in ((previous or {}).get("history") or [])
+        if row.get("date") and row.get("date") != date
+    ]
+    sells = day_sells(banks)
+    if sells:
+        history.append({"date": date, "fetchedAt": fetched_at, "banks": sells})
+    history.sort(key=lambda row: row.get("date") or "")
+    return history
+
+
 def main():
     trigger = sys.argv[1] if len(sys.argv) > 1 else "manual"
     previous = read_previous()
@@ -224,11 +254,13 @@ def main():
     scheduled = (previous or {}).get("lastScheduledDate")
     if fresh > 0 and now.hour >= 9:
         scheduled = now.strftime("%Y-%m-%d")
+    fetched_at = now.strftime("%Y-%m-%d %H:%M:%S")
     snapshot = {
-        "fetchedAt": now.strftime("%Y-%m-%d %H:%M:%S"),
+        "fetchedAt": fetched_at,
         "trigger": trigger,
         "lastScheduledDate": scheduled,
         "nextAutoUpdate": next_label(now, scheduled),
+        "history": append_history(previous, fetched_at, banks),
         "banks": banks,
         "empty": False,
     }

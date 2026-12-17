@@ -43,29 +43,31 @@
   }
   button:hover { background: #314237; }
   button:disabled { opacity: 0.55; cursor: progress; }
-  .points, .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-  .points article, .status article, .board {
+  .status { margin-bottom: 18px; }
+  .status article, .board {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 18px;
     box-shadow: var(--shadow);
   }
-  .points article, .status article { padding: 16px 18px; }
-  .points span, .status span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
-  .points span { color: var(--gold); letter-spacing: 0.12em; font-size: 12px; }
-  .points strong, .status strong { font-size: 18px; font-variant-numeric: tabular-nums; }
-  .points p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .status article { display: inline-block; min-width: 280px; padding: 16px 18px; }
+  .status span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+  .status strong { font-size: 18px; font-variant-numeric: tabular-nums; }
   .board { overflow: auto; }
   table { width: 100%; border-collapse: collapse; min-width: 760px; }
   th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
   th { font-weight: 700; background: #faf7f0; }
   th small { display: block; margin-top: 4px; color: var(--muted); font-weight: 500; font-size: 12px; }
   td.pair { font-weight: 700; white-space: nowrap; }
-  .quote { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+  .quote { font-variant-numeric: tabular-nums; }
   .quote b { font-size: 18px; font-weight: 700; }
-  .buy b { color: var(--green); }
-  .sell b { color: var(--sell); }
-  .label { color: var(--muted); font-size: 12px; margin-right: 6px; }
+  .daily-title { margin: 22px 0 10px; font-size: 20px; }
+  table.history { min-width: 980px; }
+  table.history th, table.history td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 8px 10px; }
+  table.history th.date, table.history td.date { text-align: center; background: #f6e27a; font-weight: 700; position: sticky; left: 0; }
+  table.history th.group { text-align: center; background: #d7eef8; }
+  table.history th.sub { text-align: center; background: #d9efd6; font-size: 13px; }
+  table.history td.num { font-weight: 600; }
   .err { color: var(--sell); font-size: 13px; line-height: 1.5; }
   .banner { display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: #f8e8e4; color: var(--sell); }
   .links {
@@ -95,7 +97,7 @@
   @media (max-width: 800px) {
     header { flex-direction: column; align-items: stretch; }
     h1 { font-size: 30px; }
-    .points, .status { grid-template-columns: 1fr; }
+    .status article { display: block; }
   }
 </style>
 </head>
@@ -105,32 +107,13 @@
       <div>
         <p class="eyebrow">TAIPEI FX BOARD</p>
         <h1>四家銀行匯率</h1>
-        <p class="sub">國泰世華、玉山、永豐、第一銀行。自動抓的是早上 9 點的價格，也可以自己按手動更新。</p>
+        <p class="sub">國泰世華、玉山、永豐、第一銀行。</p>
       </div>
       <button id="refresh" type="button">手動更新</button>
     </header>
-    <section class="points" aria-label="這個頁面的功能">
-      <article>
-        <span>01　看什麼</span>
-        <strong>四家銀行的匯率</strong>
-        <p>國泰世華、玉山、永豐、第一銀行的美元兌台幣、歐元兌台幣，以及用同一張牌告交叉算出的歐元兌美元。</p>
-      </article>
-      <article>
-        <span>02　自動抓取</span>
-        <strong>早上 9 點的價格</strong>
-        <p>每天早上 9 點自動抓一次，電腦關掉也會跑。打開這個頁面時看到的，就是上次早上 9 點存下來的價格。</p>
-      </article>
-      <article>
-        <span>03　想看現在</span>
-        <strong>自己按手動更新</strong>
-        <p>按右上角「手動更新」，會立刻向四家銀行重抓當下牌告，不用等到明天早上 9 點。</p>
-      </article>
-    </section>
     <div id="banner" class="banner"></div>
     <section class="status">
-      <article><span>這份資料的抓取時間</span><strong id="fetched">讀取中…</strong></article>
-      <article><span>這次是自動還是手動</span><strong id="trigger">—</strong></article>
-      <article><span>下次早上 9 點</span><strong id="next">—</strong></article>
+      <article><span>資料抓取時間</span><strong id="fetched">讀取中…</strong></article>
     </section>
     <nav class="links" aria-label="到銀行官網交叉比對">
       <span>到官網交叉比對</span>
@@ -145,21 +128,34 @@
         <tbody id="body"></tbody>
       </table>
     </section>
+    <h2 class="daily-title">每日匯率</h2>
+    <section class="board">
+      <table class="history">
+        <thead id="daily-head"></thead>
+        <tbody id="daily-body"></tbody>
+      </table>
+    </section>
     <footer>
-      銀行買入是銀行跟你買外幣的價格，銀行賣出是銀行賣給你的價格，單位是新台幣。EUR/USD 不是銀行直接掛出的牌告，而是用同一張牌告交叉計算：買入＝歐元買入÷美元賣出，賣出＝歐元賣出÷美元買入。數字只供參考，實際成交以各銀行當下匯率為準。
+      EUR/USD（UR to US）由同一張牌告交叉計算：歐元賣出 ÷ 美元買入。數字只供參考，實際成交以各銀行當下匯率為準。
       <div id="sources"></div>
     </footer>
   </main>
 <script>
-const triggerText = {
-  schedule: "早上 9 點自動更新",
-  manual: "手動更新",
-  startup: "開啟頁面時更新"
-};
 const rows = [
-  ["USD/NTD", "USD → NTD", 4],
-  ["EUR/NTD", "EUR → NTD", 4],
-  ["EUR/USD", "EUR → USD", 4]
+  ["EUR/USD", "UR to US", 4],
+  ["EUR/NTD", "UR to NT", 3],
+  ["USD/NTD", "SD to NT", 3]
+];
+const dailyBanks = [
+  ["cathay", "EMC國泰"],
+  ["esun", "EMC玉山"],
+  ["sinopac", "EMC永豐"],
+  ["first", "EMC一銀"]
+];
+const dailyCols = [
+  ["EUR/USD", "UR to US", 4],
+  ["EUR/NTD", "UR to NT", 3],
+  ["USD/NTD", "SD to NT", 3]
 ];
 const refreshBtn = document.querySelector("#refresh");
 const banner = document.querySelector("#banner");
@@ -182,18 +178,47 @@ function money(value, digits) {
 }
 
 function cell(pair, digits) {
-  if (!pair) return '<div class="err">沒有資料</div>';
-  return '<div class="quote">'
-    + '<div class="buy"><span class="label">銀行買入</span><b>' + money(pair.buy, digits) + '</b></div>'
-    + '<div class="sell"><span class="label">銀行賣出</span><b>' + money(pair.sell, digits) + '</b></div>'
-    + '<div><span class="label">中價</span><b>' + money(pair.mid, digits) + '</b></div>'
-    + '</div>';
+  if (!pair || !(Number(pair.sell) > 0)) return '<div class="err">沒有資料</div>';
+  return '<div class="quote"><b>' + money(pair.sell, digits) + '</b></div>';
+}
+
+function compactDate(iso) {
+  const found = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!found) return iso;
+  return found[1].slice(2) + found[2] + found[3];
+}
+
+function renderDaily(rows) {
+  const group = dailyBanks.map(function (bank) {
+    return '<th class="group" colspan="3">' + bank[1] + '</th>';
+  }).join("");
+  const sub = dailyBanks.map(function () {
+    return dailyCols.map(function (col) {
+      return '<th class="sub">' + col[1] + '</th>';
+    }).join("");
+  }).join("");
+  document.querySelector("#daily-head").innerHTML = '<tr><th class="date" rowspan="2">日期</th>' + group + '</tr><tr>' + sub + '</tr>';
+  const list = (rows || []).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+  if (!list.length) {
+    document.querySelector("#daily-body").innerHTML = '<tr><td class="date">—</td><td colspan="12">尚無每日紀錄</td></tr>';
+    return;
+  }
+  document.querySelector("#daily-body").innerHTML = list.map(function (row) {
+    const cells = dailyBanks.map(function (bank) {
+      const rates = (row.banks && row.banks[bank[0]]) || {};
+      return dailyCols.map(function (col) {
+        const value = rates[col[0]];
+        const text = Number(value) > 0 ? money(value, col[2]) : "—";
+        return '<td class="num">' + text + '</td>';
+      }).join("");
+    }).join("");
+    return '<tr><td class="date">' + compactDate(row.date) + '</td>' + cells + '</tr>';
+  }).join("");
 }
 
 function render(data) {
   document.querySelector("#fetched").textContent = data.fetchedAt || "尚無資料";
-  document.querySelector("#trigger").textContent = triggerText[data.trigger] || "—";
-  document.querySelector("#next").textContent = data.nextAutoUpdate || "—";
+  renderDaily(data.history || []);
   const banks = data.banks || [];
   document.querySelector("#head").innerHTML = ["<th>幣別</th>"].concat(banks.map(function (bank) {
     const when = bank.quotedAt ? bank.quotedAt : "時間未知";

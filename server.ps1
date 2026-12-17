@@ -171,6 +171,51 @@ function Get-BankById([string]$Id) {
     }
 }
 
+function Get-PairSell($Pairs, [string]$Key) {
+    if (-not $Pairs) { return $null }
+    $pair = $Pairs.$Key
+    if (-not $pair -or $null -eq $pair.sell) { return $null }
+    $sell = [double]$pair.sell
+    if ($sell -le 0) { return $null }
+    return $sell
+}
+
+function Add-HistoryDay($Previous, [string]$FetchedAt, $Banks) {
+    $date = $FetchedAt.Substring(0, 10)
+    $sells = @{}
+    foreach ($bank in @($Banks)) {
+        if (-not $bank.pairs) { continue }
+        $row = @{
+            'EUR/USD' = (Get-PairSell $bank.pairs 'EUR/USD')
+            'EUR/NTD' = (Get-PairSell $bank.pairs 'EUR/NTD')
+            'USD/NTD' = (Get-PairSell $bank.pairs 'USD/NTD')
+        }
+        if ($null -ne $row['EUR/USD'] -or $null -ne $row['EUR/NTD'] -or $null -ne $row['USD/NTD']) {
+            $sells[[string]$bank.id] = $row
+        }
+    }
+    $kept = @()
+    if ($Previous -and $Previous.history) {
+        foreach ($day in @($Previous.history)) {
+            if ([string]$day.date -and [string]$day.date -ne $date) {
+                $kept += @{
+                    date      = [string]$day.date
+                    fetchedAt = [string]$day.fetchedAt
+                    banks     = $day.banks
+                }
+            }
+        }
+    }
+    if ($sells.Count -gt 0) {
+        $kept += @{
+            date      = $date
+            fetchedAt = $FetchedAt
+            banks     = $sells
+        }
+    }
+    return @($kept)
+}
+
 function Read-Cache {
     if (-not (Test-Path $CachePath)) { return $null }
     $text = [System.IO.File]::ReadAllText($CachePath, [System.Text.Encoding]::UTF8)
@@ -239,12 +284,14 @@ function Update-Snapshot([string]$Trigger) {
         $scheduledDate = $now.ToString('yyyy-MM-dd')
     }
 
+    $fetchedAt = Format-Taipei $now
     $script:Snapshot = @{
-        fetchedAt         = Format-Taipei $now
+        fetchedAt         = $fetchedAt
         fetchedAtIso      = $now.ToString('o')
         trigger           = $Trigger
         lastScheduledDate = $scheduledDate
         nextAutoUpdate    = (Get-NextAutoLabel $now $scheduledDate)
+        history           = (Add-HistoryDay $previous $fetchedAt $banks)
         bankCount         = 4
         freshCount        = $freshCount
         keptCount         = $okCount
@@ -274,6 +321,7 @@ function Get-PublicSnapshot {
             trigger           = $null
             lastScheduledDate = $null
             nextAutoUpdate    = (Get-NextAutoLabel (Get-TaipeiNow) $null)
+            history           = @()
             banks             = @()
             empty             = $true
         }
@@ -355,6 +403,7 @@ function Import-SnapshotFromDisk {
         trigger           = [string]$loaded.trigger
         lastScheduledDate = $(if ($loaded.lastScheduledDate) { [string]$loaded.lastScheduledDate } else { $null })
         nextAutoUpdate    = [string]$loaded.nextAutoUpdate
+        history           = $(if ($loaded.history) { @($loaded.history) } else { @() })
         banks             = $banks
     }
 }

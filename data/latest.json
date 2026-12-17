@@ -3,6 +3,18 @@
   "trigger": "manual",
   "lastScheduledDate": "2026-12-17",
   "nextAutoUpdate": "2026-12-18 09:00",
+  "history": [
+    {
+      "date": "2026-12-17",
+      "fetchedAt": "2026-12-17 20:10:21",
+      "banks": {
+        "cathay": { "EUR/USD": 1.080811, "EUR/NTD": 35.71, "USD/NTD": 33.24 },
+        "esun": { "EUR/USD": 1.077644, "EUR/NTD": 35.67, "USD/NTD": 33.2 },
+        "sinopac": { "EUR/USD": 1.075169, "EUR/NTD": 35.5967, "USD/NTD": 33.215 },
+        "first": { "EUR/USD": 1.075574, "EUR/NTD": 35.58, "USD/NTD": 33.18 }
+      }
+    }
+  ],
   "banks": [
     {
       "id": "cathay",

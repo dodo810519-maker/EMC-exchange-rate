@@ -95,6 +95,7 @@ function updateSnapshot(trigger) {
       trigger: trigger,
       lastScheduledDate: scheduledDate,
       nextAutoUpdate: nextLabel(now, scheduledDate),
+      history: appendHistory(previous, now.stamp, banks),
       banks: banks,
       empty: false
     };
@@ -265,9 +266,30 @@ function emptySnapshot(now) {
     trigger: null,
     lastScheduledDate: null,
     nextAutoUpdate: nextLabel(now, null),
+    history: [],
     banks: [],
     empty: true
   };
+}
+
+function appendHistory(previous, fetchedAt, banks) {
+  var date = String(fetchedAt).slice(0, 10);
+  var sells = {};
+  banks.forEach(function (bank) {
+    if (!bank.pairs) return;
+    var row = {};
+    ["EUR/USD", "EUR/NTD", "USD/NTD"].forEach(function (key) {
+      var pair = bank.pairs[key];
+      if (pair && Number(pair.sell) > 0) row[key] = pair.sell;
+    });
+    if (Object.keys(row).length) sells[bank.id] = row;
+  });
+  var history = ((previous && previous.history) || []).filter(function (row) {
+    return row && row.date && row.date !== date;
+  });
+  if (Object.keys(sells).length) history.push({ date: date, fetchedAt: fetchedAt, banks: sells });
+  history.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+  return history;
 }
 
 function withNext(data, now) {
