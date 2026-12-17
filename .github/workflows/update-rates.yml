@@ -1,0 +1,29 @@
+name: Update rates
+
+on:
+  schedule:
+    # 01:00 UTC = 09:00 台北。GitHub 有時會晚幾分鐘才開始。
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch bank boards
+        run: python scripts/fetch_rates.py ${{ github.event_name == 'workflow_dispatch' && 'manual' || 'schedule' }}
+      - name: Publish the new board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Update exchange rates"
+          git push

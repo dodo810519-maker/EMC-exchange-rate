@@ -1,0 +1,109 @@
+{
+  "fetchedAt": "2026-12-17 20:10:21",
+  "trigger": "manual",
+  "lastScheduledDate": "2026-12-17",
+  "nextAutoUpdate": "2026-12-18 09:00",
+  "banks": [
+    {
+      "id": "cathay",
+      "name": "國泰世華銀行",
+      "basis": "即期",
+      "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
+      "quotedAt": "2026-12-17 20:10:41",
+      "error": null,
+      "pairs": {
+        "USD/NTD": {
+          "buy": 33.04,
+          "sell": 33.24,
+          "mid": 33.14
+        },
+        "EUR/NTD": {
+          "buy": 35.21,
+          "sell": 35.71,
+          "mid": 35.46
+        },
+        "EUR/USD": {
+          "buy": 1.059266,
+          "sell": 1.080811,
+          "mid": 1.070006
+        }
+      }
+    },
+    {
+      "id": "esun",
+      "name": "玉山銀行",
+      "basis": "即期",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
+      "quotedAt": "2026-12-17 20:10:20",
+      "error": null,
+      "pairs": {
+        "USD/NTD": {
+          "buy": 33.1,
+          "sell": 33.2,
+          "mid": 33.15
+        },
+        "EUR/NTD": {
+          "buy": 35.27,
+          "sell": 35.67,
+          "mid": 35.47
+        },
+        "EUR/USD": {
+          "buy": 1.062349,
+          "sell": 1.077644,
+          "mid": 1.069985
+        }
+      }
+    },
+    {
+      "id": "sinopac",
+      "name": "永豐銀行",
+      "basis": "匯款（即期）",
+      "sourceUrl": "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
+      "quotedAt": "2026-12-17 15:30:37",
+      "error": null,
+      "pairs": {
+        "USD/NTD": {
+          "buy": 33.108,
+          "sell": 33.215,
+          "mid": 33.1615
+        },
+        "EUR/NTD": {
+          "buy": 35.22,
+          "sell": 35.5967,
+          "mid": 35.40835
+        },
+        "EUR/USD": {
+          "buy": 1.060364,
+          "sell": 1.075169,
+          "mid": 1.067755
+        }
+      }
+    },
+    {
+      "id": "first",
+      "name": "第一銀行",
+      "basis": "即期",
+      "sourceUrl": "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none",
+      "quotedAt": "2026-12-17 16:03:27",
+      "error": null,
+      "pairs": {
+        "USD/NTD": {
+          "buy": 33.08,
+          "sell": 33.18,
+          "mid": 33.13
+        },
+        "EUR/NTD": {
+          "buy": 35.18,
+          "sell": 35.58,
+          "mid": 35.38
+        },
+        "EUR/USD": {
+          "buy": 1.060277,
+          "sell": 1.075574,
+          "mid": 1.067914
+        }
+      }
+    }
+  ],
+  "empty": false
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四家銀行匯率</title>
+<style>
+  :root {
+    --paper: #f3efe6;
+    --ink: #1c241f;
+    --muted: #5e675f;
+    --card: #fffdf8;
+    --line: #ddd4c4;
+    --green: #1d6b4a;
+    --sell: #8c3d2f;
+    --gold: #8a6232;
+    --shadow: 0 16px 40px rgba(48, 38, 22, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 500px at 10% -10%, #efe4cc 0%, transparent 55%),
+      var(--paper);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 22px; }
+  .eyebrow { margin: 0 0 6px; letter-spacing: 0.14em; font-size: 12px; color: var(--gold); }
+  h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: 0.02em; }
+  .sub { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+  button {
+    border: 0;
+    background: var(--ink);
+    color: #f7f3ea;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  button:hover { background: #314237; }
+  button:disabled { opacity: 0.55; cursor: progress; }
+  .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .status article, .board {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .status article { padding: 16px 18px; }
+  .status span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+  .status strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+  .board { overflow: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; background: #faf7f0; }
+  th small { display: block; margin-top: 4px; color: var(--muted); font-weight: 500; font-size: 12px; }
+  td.pair { font-weight: 700; white-space: nowrap; }
+  .quote { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+  .quote b { font-size: 18px; font-weight: 700; }
+  .buy b { color: var(--green); }
+  .sell b { color: var(--sell); }
+  .label { color: var(--muted); font-size: 12px; margin-right: 6px; }
+  .err { color: var(--sell); font-size: 13px; line-height: 1.5; }
+  .banner { display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: #f8e8e4; color: var(--sell); }
+  footer { margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  footer a { color: var(--green); }
+  @media (max-width: 800px) {
+    header { flex-direction: column; align-items: stretch; }
+    h1 { font-size: 30px; }
+    .status { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">TAIPEI FX BOARD</p>
+        <h1>四家銀行匯率</h1>
+        <p class="sub">國泰世華、玉山、永豐、第一銀行的美元與歐元牌告。這個網頁放在 Google，電腦關掉也會在每天早上 9 點到 10 點之間自動更新。其他時間按「更新匯率」才會重抓。</p>
+      </div>
+      <button id="refresh" type="button">更新匯率</button>
+    </header>
+    <div id="banner" class="banner"></div>
+    <section class="status">
+      <article><span>這份資料的抓取時間</span><strong id="fetched">讀取中…</strong></article>
+      <article><span>這次怎麼更新</span><strong id="trigger">—</strong></article>
+      <article><span>下次自動更新</span><strong id="next">—</strong></article>
+    </section>
+    <section class="board">
+      <table>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+    </section>
+    <footer>
+      銀行買入是銀行跟你買外幣的價格，銀行賣出是銀行賣給你的價格，單位是新台幣。EUR/USD 不是銀行直接掛出的牌告，而是用同一張牌告交叉計算：買入＝歐元買入÷美元賣出，賣出＝歐元賣出÷美元買入。數字只供參考，實際成交以各銀行當下匯率為準。
+      <div id="sources"></div>
+    </footer>
+  </main>
+<script>
+const triggerText = {
+  schedule: "早上自動更新",
+  manual: "手動更新",
+  startup: "開啟頁面時更新"
+};
+const rows = [
+  ["USD/NTD", "USD → NTD", 4],
+  ["EUR/NTD", "EUR → NTD", 4],
+  ["EUR/USD", "EUR → USD", 4]
+];
+const refreshBtn = document.querySelector("#refresh");
+const banner = document.querySelector("#banner");
+
+function money(value, digits) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return "—";
+  return n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+function cell(pair, digits) {
+  if (!pair) return '<div class="err">沒有資料</div>';
+  return '<div class="quote">'
+    + '<div class="buy"><span class="label">銀行買入</span><b>' + money(pair.buy, digits) + '</b></div>'
+    + '<div class="sell"><span class="label">銀行賣出</span><b>' + money(pair.sell, digits) + '</b></div>'
+    + '<div><span class="label">中價</span><b>' + money(pair.mid, digits) + '</b></div>'
+    + '</div>';
+}
+
+function render(data) {
+  document.querySelector("#fetched").textContent = data.fetchedAt || "尚無資料";
+  document.querySelector("#trigger").textContent = triggerText[data.trigger] || "—";
+  document.querySelector("#next").textContent = data.nextAutoUpdate || "—";
+  const banks = data.banks || [];
+  document.querySelector("#head").innerHTML = ["<th>幣別</th>"].concat(banks.map(function (bank) {
+    const when = bank.quotedAt ? bank.quotedAt : "時間未知";
+    return "<th>" + bank.name + "<small>" + bank.basis + " · 牌告 " + when + "</small></th>";
+  })).join("");
+  document.querySelector("#body").innerHTML = rows.map(function (row) {
+    const cells = banks.map(function (bank) {
+      if (bank.error && !bank.pairs) return '<td><div class="err">' + bank.error + "</div></td>";
+      const note = bank.error ? '<div class="err">' + bank.error + "</div>" : "";
+      const pair = bank.pairs ? bank.pairs[row[0]] : null;
+      return "<td>" + cell(pair, row[2]) + note + "</td>";
+    });
+    return '<tr><td class="pair">' + row[1] + "</td>" + cells.join("") + "</tr>";
+  }).join("");
+  document.querySelector("#sources").innerHTML = banks.map(function (bank) {
+    return "<div>" + bank.name + '來源：<a href="' + bank.sourceUrl + '" target="_blank" rel="noreferrer">' + bank.sourceUrl + "</a></div>";
+  }).join("");
+  const failed = banks.filter(function (bank) { return bank.error; });
+  if (failed.length) {
+    banner.style.display = "block";
+    banner.textContent = failed.length + " 家銀行這次沒有抓到新牌告，表格裡會保留上次成功的數字。";
+  }
+}
+
+function ask(method) {
+  banner.style.display = "none";
+  google.script.run
+    .withSuccessHandler(function (data) {
+      render(data || {});
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "更新匯率";
+    })
+    .withFailureHandler(function (err) {
+      banner.style.display = "block";
+      banner.textContent = "更新失敗：" + (err && err.message ? err.message : err);
+      document.querySelector("#fetched").textContent = "讀取失敗";
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "更新匯率";
+    })[method]();
+}
+
+refreshBtn.addEventListener("click", function () {
+  refreshBtn.disabled = true;
+  refreshBtn.textContent = "更新中…";
+  ask("refreshRates");
+});
+
+ask("getRates");
+setInterval(function () { ask("getRates"); }, 60000);
+</script>
+</body>
+</html>
