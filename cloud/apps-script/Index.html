@@ -43,16 +43,18 @@
   }
   button:hover { background: #314237; }
   button:disabled { opacity: 0.55; cursor: progress; }
-  .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-  .status article, .board {
+  .points, .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .points article, .status article, .board {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 18px;
     box-shadow: var(--shadow);
   }
-  .status article { padding: 16px 18px; }
-  .status span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
-  .status strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+  .points article, .status article { padding: 16px 18px; }
+  .points span, .status span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+  .points span { color: var(--gold); letter-spacing: 0.12em; font-size: 12px; }
+  .points strong, .status strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+  .points p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
   .board { overflow: auto; }
   table { width: 100%; border-collapse: collapse; min-width: 760px; }
   th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
@@ -66,12 +68,34 @@
   .label { color: var(--muted); font-size: 12px; margin-right: 6px; }
   .err { color: var(--sell); font-size: 13px; line-height: 1.5; }
   .banner { display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: #f8e8e4; color: var(--sell); }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .links span { color: var(--muted); font-size: 13px; margin-right: 4px; }
+  .links a, th a.compare {
+    color: var(--green);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .links a:hover, th a.compare:hover { background: #e7f3ec; }
+  th a.bank { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+  th a.bank:hover { color: var(--green); border-bottom-color: var(--green); }
+  th a.compare { display: inline-block; margin-top: 8px; padding: 4px 10px; font-size: 12px; }
   footer { margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 1.7; }
   footer a { color: var(--green); }
   @media (max-width: 800px) {
     header { flex-direction: column; align-items: stretch; }
     h1 { font-size: 30px; }
-    .status { grid-template-columns: 1fr; }
+    .points, .status { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -81,16 +105,40 @@
       <div>
         <p class="eyebrow">TAIPEI FX BOARD</p>
         <h1>四家銀行匯率</h1>
-        <p class="sub">國泰世華、玉山、永豐、第一銀行的美元與歐元牌告。這個網頁放在 Google，電腦關掉也會在每天早上 9 點到 10 點之間自動更新。其他時間按「更新匯率」才會重抓。</p>
+        <p class="sub">國泰世華、玉山、永豐、第一銀行。自動抓的是早上 9 點的價格，也可以自己按手動更新。</p>
       </div>
-      <button id="refresh" type="button">更新匯率</button>
+      <button id="refresh" type="button">手動更新</button>
     </header>
+    <section class="points" aria-label="這個頁面的功能">
+      <article>
+        <span>01　看什麼</span>
+        <strong>四家銀行的匯率</strong>
+        <p>國泰世華、玉山、永豐、第一銀行的美元兌台幣、歐元兌台幣，以及用同一張牌告交叉算出的歐元兌美元。</p>
+      </article>
+      <article>
+        <span>02　自動抓取</span>
+        <strong>早上 9 點的價格</strong>
+        <p>每天早上 9 點自動抓一次，電腦關掉也會跑。打開這個頁面時看到的，就是上次早上 9 點存下來的價格。</p>
+      </article>
+      <article>
+        <span>03　想看現在</span>
+        <strong>自己按手動更新</strong>
+        <p>按右上角「手動更新」，會立刻向四家銀行重抓當下牌告，不用等到明天早上 9 點。</p>
+      </article>
+    </section>
     <div id="banner" class="banner"></div>
     <section class="status">
       <article><span>這份資料的抓取時間</span><strong id="fetched">讀取中…</strong></article>
-      <article><span>這次怎麼更新</span><strong id="trigger">—</strong></article>
-      <article><span>下次自動更新</span><strong id="next">—</strong></article>
+      <article><span>這次是自動還是手動</span><strong id="trigger">—</strong></article>
+      <article><span>下次早上 9 點</span><strong id="next">—</strong></article>
     </section>
+    <nav class="links" aria-label="到銀行官網交叉比對">
+      <span>到官網交叉比對</span>
+      <a href="https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/" target="_blank" rel="noreferrer">國泰世華</a>
+      <a href="https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates" target="_blank" rel="noreferrer">玉山</a>
+      <a href="https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html" target="_blank" rel="noreferrer">永豐</a>
+      <a href="https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none" target="_blank" rel="noreferrer">第一銀行</a>
+    </nav>
     <section class="board">
       <table>
         <thead><tr id="head"></tr></thead>
@@ -104,7 +152,7 @@
   </main>
 <script>
 const triggerText = {
-  schedule: "早上自動更新",
+  schedule: "早上 9 點自動更新",
   manual: "手動更新",
   startup: "開啟頁面時更新"
 };
@@ -115,6 +163,17 @@ const rows = [
 ];
 const refreshBtn = document.querySelector("#refresh");
 const banner = document.querySelector("#banner");
+
+const officialPages = {
+  cathay: "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
+  esun: "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
+  sinopac: "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
+  first: "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none"
+};
+
+function bankHref(bank) {
+  return bank.sourceUrl || officialPages[bank.id] || "";
+}
 
 function money(value, digits) {
   const n = Number(value);
@@ -138,7 +197,14 @@ function render(data) {
   const banks = data.banks || [];
   document.querySelector("#head").innerHTML = ["<th>幣別</th>"].concat(banks.map(function (bank) {
     const when = bank.quotedAt ? bank.quotedAt : "時間未知";
-    return "<th>" + bank.name + "<small>" + bank.basis + " · 牌告 " + when + "</small></th>";
+    const href = bankHref(bank);
+    const name = href
+      ? '<a class="bank" href="' + href + '" target="_blank" rel="noreferrer">' + bank.name + "</a>"
+      : bank.name;
+    const compare = href
+      ? '<a class="compare" href="' + href + '" target="_blank" rel="noreferrer">到官網比對</a>'
+      : "";
+    return "<th>" + name + "<small>" + bank.basis + " · 牌告 " + when + "</small>" + compare + "</th>";
   })).join("");
   document.querySelector("#body").innerHTML = rows.map(function (row) {
     const cells = banks.map(function (bank) {
@@ -150,7 +216,9 @@ function render(data) {
     return '<tr><td class="pair">' + row[1] + "</td>" + cells.join("") + "</tr>";
   }).join("");
   document.querySelector("#sources").innerHTML = banks.map(function (bank) {
-    return "<div>" + bank.name + '來源：<a href="' + bank.sourceUrl + '" target="_blank" rel="noreferrer">' + bank.sourceUrl + "</a></div>";
+    const href = bankHref(bank);
+    if (!href) return "<div>" + bank.name + "</div>";
+    return "<div>" + bank.name + '：<a href="' + href + '" target="_blank" rel="noreferrer">開啟牌告頁</a></div>';
   }).join("");
   const failed = banks.filter(function (bank) { return bank.error; });
   if (failed.length) {
@@ -165,14 +233,14 @@ function ask(method) {
     .withSuccessHandler(function (data) {
       render(data || {});
       refreshBtn.disabled = false;
-      refreshBtn.textContent = "更新匯率";
+      refreshBtn.textContent = "手動更新";
     })
     .withFailureHandler(function (err) {
       banner.style.display = "block";
       banner.textContent = "更新失敗：" + (err && err.message ? err.message : err);
       document.querySelector("#fetched").textContent = "讀取失敗";
       refreshBtn.disabled = false;
-      refreshBtn.textContent = "更新匯率";
+      refreshBtn.textContent = "手動更新";
     })[method]();
 }
 
