@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-19 13:51:42",
+  "fetchedAt": "2026-12-20 13:48:48",
   "trigger": "schedule",
-  "lastScheduledDate": "2026-12-19",
-  "nextAutoUpdate": "2026-12-20 09:00",
+  "lastScheduledDate": "2026-12-20",
+  "nextAutoUpdate": "2026-12-21 09:00",
   "history": [
     {
       "date": "2026-12-17",
@@ -81,6 +81,32 @@
           "USD/NTD": 33.17
         }
       }
+    },
+    {
+      "date": "2026-12-20",
+      "fetchedAt": "2026-12-20 13:48:48",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.079649,
+          "EUR/NTD": 35.65,
+          "USD/NTD": 33.22
+        },
+        "esun": {
+          "EUR/USD": 1.074645,
+          "EUR/NTD": 35.56,
+          "USD/NTD": 33.19
+        },
+        "sinopac": {
+          "EUR/USD": 1.079923,
+          "EUR/NTD": 35.7217,
+          "USD/NTD": 33.188
+        },
+        "first": {
+          "EUR/USD": 1.079165,
+          "EUR/NTD": 35.688,
+          "USD/NTD": 33.17
+        }
+      }
     }
   ],
   "banks": [
@@ -89,7 +115,7 @@
       "name": "國泰世華銀行",
       "basis": "即期",
       "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
-      "quotedAt": "2026-12-19 13:51:37",
+      "quotedAt": "2026-12-20 13:48:44",
       "error": null,
       "pairs": {
         "USD/NTD": {
@@ -114,7 +140,7 @@
       "name": "玉山銀行",
       "basis": "即期",
       "sourceUrl": "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
-      "quotedAt": "2026-12-19 13:30:01",
+      "quotedAt": "2026-12-20 13:16:01",
       "error": null,
       "pairs": {
         "USD/NTD": {
