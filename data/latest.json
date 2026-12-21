@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-20 13:48:48",
+  "fetchedAt": "2026-12-21 14:41:55",
   "trigger": "schedule",
-  "lastScheduledDate": "2026-12-20",
-  "nextAutoUpdate": "2026-12-21 09:00",
+  "lastScheduledDate": "2026-12-21",
+  "nextAutoUpdate": "2026-12-22 09:00",
   "history": [
     {
       "date": "2026-12-17",
@@ -107,6 +107,32 @@
           "USD/NTD": 33.17
         }
       }
+    },
+    {
+      "date": "2026-12-21",
+      "fetchedAt": "2026-12-21 14:41:55",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.076038,
+          "EUR/NTD": 35.52,
+          "USD/NTD": 33.11
+        },
+        "esun": {
+          "EUR/USD": 1.076317,
+          "EUR/NTD": 35.54,
+          "USD/NTD": 33.12
+        },
+        "sinopac": {
+          "EUR/USD": 1.075663,
+          "EUR/NTD": 35.513,
+          "USD/NTD": 33.12
+        },
+        "first": {
+          "EUR/USD": 1.075784,
+          "EUR/NTD": 35.517,
+          "USD/NTD": 33.115
+        }
+      }
     }
   ],
   "banks": [
@@ -115,23 +141,23 @@
       "name": "國泰世華銀行",
       "basis": "即期",
       "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
-      "quotedAt": "2026-12-20 13:48:44",
+      "quotedAt": "2026-12-21 14:41:51",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.02,
-          "sell": 33.22,
-          "mid": 33.12
+          "buy": 33.01,
+          "sell": 33.11,
+          "mid": 33.06
         },
         "EUR/NTD": {
-          "buy": 35.15,
-          "sell": 35.65,
-          "mid": 35.4
+          "buy": 35.12,
+          "sell": 35.52,
+          "mid": 35.32
         },
         "EUR/USD": {
-          "buy": 1.058098,
-          "sell": 1.079649,
-          "mid": 1.068841
+          "buy": 1.060707,
+          "sell": 1.076038,
+          "mid": 1.068361
         }
       }
     },
@@ -140,23 +166,23 @@
       "name": "玉山銀行",
       "basis": "即期",
       "sourceUrl": "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
-      "quotedAt": "2026-12-20 13:16:01",
+      "quotedAt": "2026-12-21 14:41:40",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.09,
-          "sell": 33.19,
-          "mid": 33.14
+          "buy": 33.02,
+          "sell": 33.12,
+          "mid": 33.07
         },
         "EUR/NTD": {
-          "buy": 35.16,
-          "sell": 35.56,
-          "mid": 35.36
+          "buy": 35.14,
+          "sell": 35.54,
+          "mid": 35.34
         },
         "EUR/USD": {
-          "buy": 1.059355,
-          "sell": 1.074645,
-          "mid": 1.066989
+          "buy": 1.06099,
+          "sell": 1.076317,
+          "mid": 1.068642
         }
       }
     },
@@ -165,23 +191,23 @@
       "name": "永豐銀行",
       "basis": "匯款（即期）",
       "sourceUrl": "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
-      "quotedAt": "2026-12-18 15:30:37",
+      "quotedAt": "2026-12-21 14:41:37",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.078,
-          "sell": 33.188,
-          "mid": 33.133
+          "buy": 33.015,
+          "sell": 33.12,
+          "mid": 33.0675
         },
         "EUR/NTD": {
-          "buy": 35.342,
-          "sell": 35.7217,
-          "mid": 35.53185
+          "buy": 35.1384,
+          "sell": 35.513,
+          "mid": 35.3257
         },
         "EUR/USD": {
-          "buy": 1.064903,
-          "sell": 1.079923,
-          "mid": 1.072401
+          "buy": 1.060942,
+          "sell": 1.075663,
+          "mid": 1.068291
         }
       }
     },
@@ -190,23 +216,23 @@
       "name": "第一銀行",
       "basis": "即期",
       "sourceUrl": "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none",
-      "quotedAt": "2026-12-18 16:03:56",
+      "quotedAt": "2026-12-21 14:40:41",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.07,
-          "sell": 33.17,
-          "mid": 33.12
+          "buy": 33.015,
+          "sell": 33.115,
+          "mid": 33.065
         },
         "EUR/NTD": {
-          "buy": 35.288,
-          "sell": 35.688,
-          "mid": 35.488
+          "buy": 35.117,
+          "sell": 35.517,
+          "mid": 35.317
         },
         "EUR/USD": {
-          "buy": 1.063853,
-          "sell": 1.079165,
-          "mid": 1.071498
+          "buy": 1.060456,
+          "sell": 1.075784,
+          "mid": 1.068108
         }
       }
     }
