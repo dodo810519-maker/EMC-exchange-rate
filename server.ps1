@@ -12,10 +12,10 @@ $Port = 8765
 $Prefix = "http://127.0.0.1:$Port/"
 
 $BankMeta = @{
-    cathay  = @{ name = '國泰世華銀行'; basis = '即期'; url = 'https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/' }
-    esun    = @{ name = '玉山銀行'; basis = '即期'; url = 'https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates' }
-    sinopac = @{ name = '永豐銀行'; basis = '匯款（即期）'; url = 'https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html' }
-    first   = @{ name = '第一銀行'; basis = '即期'; url = 'https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none' }
+    cathay  = @{ name = '國泰世華銀行'; basis = '數位通路優惠'; url = 'https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/' }
+    esun    = @{ name = '玉山銀行'; basis = '網銀/App優惠'; url = 'https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates' }
+    sinopac = @{ name = '永豐銀行'; basis = '網銀優惠'; url = 'https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html' }
+    first   = @{ name = '第一銀行'; basis = '數位通路優惠'; url = 'https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none' }
 }
 
 function Get-TaipeiNow {
@@ -68,10 +68,10 @@ function New-Quote([double]$Buy, [double]$Sell) {
 
 function New-Cross([hashtable]$Eur, [hashtable]$Usd) {
     return @{
-        buy    = [math]::Round($Eur.buy / $Usd.sell, 6)
-        sell   = [math]::Round($Eur.sell / $Usd.buy, 6)
+        buy    = [math]::Round($Eur.sell / $Usd.buy, 6)
+        sell   = [math]::Round($Eur.buy / $Usd.sell, 6)
         mid    = [math]::Round((($Eur.buy + $Eur.sell) / 2) / (($Usd.buy + $Usd.sell) / 2), 6)
-        basis  = '由同一張即期牌告交叉計算：買入 = 歐元買入 / 美元賣出，賣出 = 歐元賣出 / 美元買入'
+        basis  = '由同一張優惠牌告交叉計算：賣出 = 歐元買入 / 美元賣出，買入 = 歐元賣出 / 美元買入'
     }
 }
 
@@ -99,9 +99,9 @@ function Get-Cathay {
     $quotedAt = Convert-BoardTime $timeMatch.Groups[1].Value
 
     function Read-Spot([string]$Label) {
-        $pattern = 'cubre-m-currency__name">\s*' + [regex]::Escape($Label) + '\s*</div>[\s\S]{0,2500}?即期匯率[\s\S]{0,600}?<div>([\d.]+)</div>[\s\S]{0,250}?<div>([\d.]+)</div>'
+        $pattern = 'cubre-m-currency__name">\s*' + [regex]::Escape($Label) + '\s*</div>[\s\S]{0,4000}?數位通路優惠匯率[\s\S]{0,600}?<div>([\d.]+)</div>[\s\S]{0,250}?<div>([\d.]+)</div>'
         $m = [regex]::Match($html, $pattern)
-        if (-not $m.Success) { throw "找不到國泰世華 $Label 即期匯率" }
+        if (-not $m.Success) { throw "找不到國泰世華 $Label 數位通路優惠匯率" }
         return New-Quote ([double]$m.Groups[1].Value) ([double]$m.Groups[2].Value)
     }
 
@@ -115,9 +115,9 @@ function Get-Esun {
     $quotedAt = Convert-BoardTime $timeMatch.Groups[1].Value
 
     function Read-Spot([string]$Code) {
-        $pattern = 'class="[^"]*\b' + $Code + '\b[^"]*currency"[\s\S]{0,3500}?class="BBoardRate">([\d.]+)</div>[\s\S]{0,300}?class="SBoardRate">([\d.]+)</div>'
+        $pattern = 'class="[^"]*\b' + $Code + '\b[^"]*currency"[\s\S]{0,4500}?class="BuyIncreaseRate">([\d.]+)</div>[\s\S]{0,300}?class="SellDecreaseRate">([\d.]+)</div>'
         $m = [regex]::Match($html, $pattern)
-        if (-not $m.Success) { throw "找不到玉山 $Code 即期匯率" }
+        if (-not $m.Success) { throw "找不到玉山 $Code 網銀優惠匯率" }
         return New-Quote ([double]$m.Groups[1].Value) ([double]$m.Groups[2].Value)
     }
 
@@ -142,7 +142,7 @@ function Get-Sinopac {
     $eurRow = $block.SubInfo | Where-Object { $_.DataValue4 -eq 'EUR' } | Select-Object -First 1
     if (-not $usdRow -or -not $eurRow) { throw '永豐牌告缺少美元或歐元' }
 
-    return New-BankResult 'sinopac' $quotedAt (New-Quote ([double]$usdRow.DataValue2) ([double]$usdRow.DataValue3)) (New-Quote ([double]$eurRow.DataValue2) ([double]$eurRow.DataValue3))
+    return New-BankResult 'sinopac' $quotedAt (New-Quote ([double]$usdRow.DataValue2) ([double]$usdRow.DataValue3 - 0.03)) (New-Quote ([double]$eurRow.DataValue2) ([double]$eurRow.DataValue3 - 0.06))
 }
 
 function Get-First {
@@ -155,7 +155,8 @@ function Get-First {
         $pattern = 'alt="[^"]*' + $Code + '[^"]*"[\s\S]{0,2500}?(?:Spot|即期)</td>[\s\S]{0,600}?(\d+\.\d+)[\s\S]{0,400}?(\d+\.\d+)'
         $m = [regex]::Match($html, $pattern)
         if (-not $m.Success) { throw "找不到第一銀行 $Code 即期匯率" }
-        return New-Quote ([double]$m.Groups[1].Value) ([double]$m.Groups[2].Value)
+        $cut = $(if ($Code -eq 'USD') { 0.03 } else { 0.05 })
+        return New-Quote ([double]$m.Groups[1].Value + $cut) ([double]$m.Groups[2].Value - $cut)
     }
 
     return New-BankResult 'first' $quotedAt (Read-Spot 'USD') (Read-Spot 'EUR')
@@ -180,11 +181,26 @@ function Get-PairSell($Pairs, [string]$Key) {
     return $sell
 }
 
-function Add-HistoryDay($Previous, [string]$FetchedAt, $Banks) {
-    $date = $FetchedAt.Substring(0, 10)
+function Get-HistoryDays($Previous) {
+    $kept = @()
+    if ($Previous -and $Previous.history) {
+        foreach ($day in @($Previous.history)) {
+            if ([string]$day.date -and $day.banks) {
+                $kept += @{
+                    date      = [string]$day.date
+                    fetchedAt = [string]$day.fetchedAt
+                    banks     = $day.banks
+                }
+            }
+        }
+    }
+    return @($kept)
+}
+
+function Get-MorningSells($Banks) {
     $sells = @{}
     foreach ($bank in @($Banks)) {
-        if (-not $bank.pairs) { continue }
+        if ($bank.error -or -not $bank.pairs) { continue }
         $row = @{
             'EUR/USD' = (Get-PairSell $bank.pairs 'EUR/USD')
             'EUR/NTD' = (Get-PairSell $bank.pairs 'EUR/NTD')
@@ -194,26 +210,7 @@ function Add-HistoryDay($Previous, [string]$FetchedAt, $Banks) {
             $sells[[string]$bank.id] = $row
         }
     }
-    $kept = @()
-    if ($Previous -and $Previous.history) {
-        foreach ($day in @($Previous.history)) {
-            if ([string]$day.date -and [string]$day.date -ne $date) {
-                $kept += @{
-                    date      = [string]$day.date
-                    fetchedAt = [string]$day.fetchedAt
-                    banks     = $day.banks
-                }
-            }
-        }
-    }
-    if ($sells.Count -gt 0) {
-        $kept += @{
-            date      = $date
-            fetchedAt = $FetchedAt
-            banks     = $sells
-        }
-    }
-    return @($kept)
+    return $sells
 }
 
 function Read-Cache {
@@ -243,6 +240,7 @@ function Test-DueForScheduled([object]$Data, [DateTimeOffset]$Now) {
 
 function Update-Snapshot([string]$Trigger) {
     $previous = $script:Snapshot
+    $started = Get-TaipeiNow
     $banks = @()
     foreach ($id in @('cathay', 'esun', 'sinopac', 'first')) {
         try {
@@ -274,24 +272,39 @@ function Update-Snapshot([string]$Trigger) {
     $now = Get-TaipeiNow
     $freshCount = @($banks | Where-Object { -not $_.error }).Count
     $okCount = @($banks | Where-Object { -not $_.error -or ($_.pairs -and $_.error -like '這次更新失敗*') }).Count
+    $history = @(Get-HistoryDays $previous)
+    $today = $started.ToString('yyyy-MM-dd')
+    $already = $false
+    foreach ($day in $history) {
+        if ([string]$day.date -eq $today) { $already = $true }
+    }
+    $fetchedAt = Format-Taipei $now
+    if ($Trigger -eq 'schedule' -and $started.Hour -eq 9 -and -not $already) {
+        $sells = Get-MorningSells $banks
+        if ($sells.Count -gt 0) {
+            $history += @{
+                date      = $today
+                fetchedAt = $fetchedAt
+                banks     = $sells
+            }
+            $already = $true
+        }
+    }
     $scheduledDate = $null
     if ($previous -and $previous.lastScheduledDate) {
         $scheduledDate = [string]$previous.lastScheduledDate
     }
-    $nine = Get-Date -Date $now.Date -Hour 9 -Minute 0 -Second 0
-    $afterNine = $now -ge [DateTimeOffset]::new($nine, $now.Offset)
-    if ($freshCount -gt 0 -and $afterNine) {
-        $scheduledDate = $now.ToString('yyyy-MM-dd')
+    if ($Trigger -eq 'schedule' -and ($started.Hour -gt 9 -or $already)) {
+        $scheduledDate = $today
     }
 
-    $fetchedAt = Format-Taipei $now
     $script:Snapshot = @{
         fetchedAt         = $fetchedAt
         fetchedAtIso      = $now.ToString('o')
         trigger           = $Trigger
         lastScheduledDate = $scheduledDate
         nextAutoUpdate    = (Get-NextAutoLabel $now $scheduledDate)
-        history           = (Add-HistoryDay $previous $fetchedAt $banks)
+        history           = @($history)
         bankCount         = 4
         freshCount        = $freshCount
         keptCount         = $okCount
@@ -416,10 +429,13 @@ if ($SelfTest) {
 
 Import-SnapshotFromDisk
 $now = Get-TaipeiNow
-if (-not $script:Snapshot -or (Test-DueForScheduled $script:Snapshot $now)) {
-    $why = $(if ($script:Snapshot) { 'startup' } else { 'startup' })
+$morningDue = Test-DueForScheduled $(if ($script:Snapshot) { $script:Snapshot } else { $null }) $now
+if ((-not $script:Snapshot) -and -not $morningDue) {
     Write-Host ("台北時間 {0}，開始抓取四家銀行牌告..." -f (Format-Taipei $now))
-    Update-Snapshot $why | Out-Null
+    Update-Snapshot 'startup' | Out-Null
+} elseif ((-not $script:Snapshot) -or $morningDue) {
+    Write-Host ("台北時間 {0}，開始抓取四家銀行牌告..." -f (Format-Taipei $now))
+    Update-Snapshot 'schedule' | Out-Null
 } else {
     Write-Host ("使用已儲存的牌告（抓取於 {0}）。今天 09:00 的自動更新已完成。" -f $script:Snapshot.fetchedAt)
 }

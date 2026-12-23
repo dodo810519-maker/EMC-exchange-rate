@@ -15,23 +15,23 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 BANKS = {
     "cathay": {
         "name": "國泰世華銀行",
-        "basis": "即期",
+        "basis": "數位通路優惠",
         "url": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
     },
     "esun": {
         "name": "玉山銀行",
-        "basis": "即期",
+        "basis": "網銀/App優惠",
         "url": "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
     },
     "sinopac": {
         "name": "永豐銀行",
-        "basis": "匯款（即期）",
+        "basis": "網銀優惠",
         "url": "https://mma.sinopac.com/ws/share/rate/ws_exchange.ashx",
         "page": "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
     },
     "first": {
         "name": "第一銀行",
-        "basis": "即期",
+        "basis": "數位通路優惠",
         "url": "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none",
     },
 }
@@ -60,8 +60,8 @@ def quote(buy, sell):
 
 def cross(eur, usd):
     return {
-        "buy": round6(eur["buy"] / usd["sell"]),
-        "sell": round6(eur["sell"] / usd["buy"]),
+        "buy": round6(eur["sell"] / usd["buy"]),
+        "sell": round6(eur["buy"] / usd["sell"]),
         "mid": round6(((eur["buy"] + eur["sell"]) / 2) / ((usd["buy"] + usd["sell"]) / 2)),
     }
 
@@ -98,11 +98,11 @@ def parse_cathay(html):
 
     def spot(label):
         found = re.search(
-            rf"cubre-m-currency__name\">\s*{label}\s*</div>[\s\S]{{0,2500}}?即期匯率[\s\S]{{0,600}}?<div>([\d.]+)</div>[\s\S]{{0,250}}?<div>([\d.]+)</div>",
+            rf"cubre-m-currency__name\">\s*{label}\s*</div>[\s\S]{{0,4000}}?數位通路優惠匯率[\s\S]{{0,600}}?<div>([\d.]+)</div>[\s\S]{{0,250}}?<div>([\d.]+)</div>",
             html,
         )
         if not found:
-            raise ValueError(f"找不到國泰世華 {label} 即期匯率")
+            raise ValueError(f"找不到國泰世華 {label} 數位通路優惠匯率")
         return quote(found.group(1), found.group(2))
 
     return bank_result("cathay", convert_board_time(time.group(1)), spot("美元USD"), spot("歐元EUR"))
@@ -115,11 +115,11 @@ def parse_esun(html):
 
     def spot(code):
         found = re.search(
-            rf'class="[^"]*\b{code}\b[^"]*currency"[\s\S]{{0,3500}}?class="BBoardRate">([\d.]+)</div>[\s\S]{{0,300}}?class="SBoardRate">([\d.]+)</div>',
+            rf'class="[^"]*\b{code}\b[^"]*currency"[\s\S]{{0,4500}}?class="BuyIncreaseRate">([\d.]+)</div>[\s\S]{{0,300}}?class="SellDecreaseRate">([\d.]+)</div>',
             html,
         )
         if not found:
-            raise ValueError(f"找不到玉山 {code} 即期匯率")
+            raise ValueError(f"找不到玉山 {code} 網銀優惠匯率")
         return quote(found.group(1), found.group(2))
 
     return bank_result("esun", convert_board_time(time.group(1)), spot("USD"), spot("EUR"))
@@ -141,8 +141,8 @@ def parse_sinopac(raw):
     return bank_result(
         "sinopac",
         convert_board_time(time.group(1)),
-        quote(usd["DataValue2"], usd["DataValue3"]),
-        quote(eur["DataValue2"], eur["DataValue3"]),
+        quote(usd["DataValue2"], float(usd["DataValue3"]) - 0.03),
+        quote(eur["DataValue2"], float(eur["DataValue3"]) - 0.06),
     )
 
 
@@ -161,7 +161,8 @@ def parse_first(html):
         )
         if not found:
             raise ValueError(f"找不到第一銀行 {code} 即期匯率")
-        return quote(found.group(1), found.group(2))
+        cut = 0.03 if code == "USD" else 0.05
+        return quote(float(found.group(1)) + cut, float(found.group(2)) - cut)
 
     return bank_result("first", convert_board_time(time.group(1)), spot("USD"), spot("EUR"))
 
@@ -193,6 +194,8 @@ def next_label(now, scheduled_date):
 def day_sells(banks):
     sells = {}
     for bank in banks:
+        if bank.get("error"):
+            continue
         pairs = bank.get("pairs") or {}
         if not pairs:
             continue
@@ -207,22 +210,34 @@ def day_sells(banks):
     return sells
 
 
-def append_history(previous, fetched_at, banks):
-    date = fetched_at[:10]
-    history = [
+def kept_history(previous):
+    return [
         row for row in ((previous or {}).get("history") or [])
-        if row.get("date") and row.get("date") != date
+        if row.get("date") and row.get("banks")
     ]
-    sells = day_sells(banks)
-    if sells:
-        history.append({"date": date, "fetchedAt": fetched_at, "banks": sells})
-    history.sort(key=lambda row: row.get("date") or "")
-    return history
+
+
+def record_morning(previous, fetched_at, banks, trigger, started):
+    """Keep the 09:00 scheduled capture. Later fetches must not replace it."""
+    history = kept_history(previous)
+    today = started.strftime("%Y-%m-%d")
+    already = any(row.get("date") == today for row in history)
+    if trigger == "schedule" and started.hour == 9 and not already:
+        sells = day_sells(banks)
+        if sells:
+            history.append({"date": today, "fetchedAt": fetched_at, "banks": sells})
+            history.sort(key=lambda row: row.get("date") or "")
+            already = True
+    scheduled = (previous or {}).get("lastScheduledDate")
+    if trigger == "schedule" and (started.hour > 9 or already):
+        scheduled = today
+    return history, scheduled
 
 
 def main():
     trigger = sys.argv[1] if len(sys.argv) > 1 else "manual"
     previous = read_previous()
+    started = taipei_now()
     banks = []
     for bank_id in ("cathay", "esun", "sinopac", "first"):
         try:
@@ -250,17 +265,14 @@ def main():
             print(BANKS[bank_id]["name"], "失敗", message)
 
     now = taipei_now()
-    fresh = sum(1 for bank in banks if not bank.get("error"))
-    scheduled = (previous or {}).get("lastScheduledDate")
-    if fresh > 0 and now.hour >= 9:
-        scheduled = now.strftime("%Y-%m-%d")
     fetched_at = now.strftime("%Y-%m-%d %H:%M:%S")
+    history, scheduled = record_morning(previous, fetched_at, banks, trigger, started)
     snapshot = {
         "fetchedAt": fetched_at,
         "trigger": trigger,
         "lastScheduledDate": scheduled,
         "nextAutoUpdate": next_label(now, scheduled),
-        "history": append_history(previous, fetched_at, banks),
+        "history": history,
         "banks": banks,
         "empty": False,
     }

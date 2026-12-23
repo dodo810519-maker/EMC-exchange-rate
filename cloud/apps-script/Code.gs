@@ -4,22 +4,22 @@ var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, l
 var BANKS = {
   cathay: {
     name: "國泰世華銀行",
-    basis: "即期",
+    basis: "數位通路優惠",
     url: "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/"
   },
   esun: {
     name: "玉山銀行",
-    basis: "即期",
+    basis: "網銀/App優惠",
     url: "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates"
   },
   sinopac: {
     name: "永豐銀行",
-    basis: "匯款（即期）",
+    basis: "網銀優惠",
     url: "https://mma.sinopac.com/ws/share/rate/ws_exchange.ashx"
   },
   first: {
     name: "第一銀行",
-    basis: "即期",
+    basis: "數位通路優惠",
     url: "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none"
   }
 };
@@ -63,6 +63,7 @@ function updateSnapshot(trigger) {
   lock.waitLock(30000);
   try {
     var previous = readSnapshot();
+    var started = taipeiNow();
     var banks = ["cathay", "esun", "sinopac", "first"].map(function (id) {
       try {
         return fetchBank(id);
@@ -86,16 +87,14 @@ function updateSnapshot(trigger) {
     });
 
     var now = taipeiNow();
-    var freshCount = banks.filter(function (bank) { return !bank.error; }).length;
-    var scheduledDate = previous && previous.lastScheduledDate ? previous.lastScheduledDate : null;
-    if (freshCount > 0 && now.hour >= 9) scheduledDate = now.date;
+    var recorded = recordMorning(previous, now.stamp, banks, trigger, started);
 
     var snapshot = {
       fetchedAt: now.stamp,
       trigger: trigger,
-      lastScheduledDate: scheduledDate,
-      nextAutoUpdate: nextLabel(now, scheduledDate),
-      history: appendHistory(previous, now.stamp, banks),
+      lastScheduledDate: recorded.scheduledDate,
+      nextAutoUpdate: nextLabel(now, recorded.scheduledDate),
+      history: recorded.history,
       banks: banks,
       empty: false
     };
@@ -122,9 +121,9 @@ function parseCathay(html) {
 }
 
 function spotByLabel(html, label) {
-  var re = new RegExp("cubre-m-currency__name\">\\s*" + label + "\\s*</div>[\\s\\S]{0,2500}?即期匯率[\\s\\S]{0,600}?<div>([\\d.]+)</div>[\\s\\S]{0,250}?<div>([\\d.]+)</div>");
+  var re = new RegExp("cubre-m-currency__name\">\\s*" + label + "\\s*</div>[\\s\\S]{0,4000}?數位通路優惠匯率[\\s\\S]{0,600}?<div>([\\d.]+)</div>[\\s\\S]{0,250}?<div>([\\d.]+)</div>");
   var found = html.match(re);
-  if (!found) throw new Error("找不到國泰世華 " + label + " 即期匯率");
+  if (!found) throw new Error("找不到國泰世華 " + label + " 數位通路優惠匯率");
   return quote(found[1], found[2]);
 }
 
@@ -135,9 +134,9 @@ function parseEsun(html) {
 }
 
 function spotByCode(html, code) {
-  var re = new RegExp('class="[^"]*\\b' + code + '\\b[^"]*currency"[\\s\\S]{0,3500}?class="BBoardRate">([\\d.]+)</div>[\\s\\S]{0,300}?class="SBoardRate">([\\d.]+)</div>');
+  var re = new RegExp('class="[^"]*\\b' + code + '\\b[^"]*currency"[\\s\\S]{0,4500}?class="BuyIncreaseRate">([\\d.]+)</div>[\\s\\S]{0,300}?class="SellDecreaseRate">([\\d.]+)</div>');
   var found = html.match(re);
-  if (!found) throw new Error("找不到玉山 " + code + " 即期匯率");
+  if (!found) throw new Error("找不到玉山 " + code + " 網銀優惠匯率");
   return quote(found[1], found[2]);
 }
 
@@ -153,7 +152,12 @@ function parseSinopac(raw) {
   var usd = (block.SubInfo || []).filter(function (row) { return row.DataValue4 === "USD"; })[0];
   var eur = (block.SubInfo || []).filter(function (row) { return row.DataValue4 === "EUR"; })[0];
   if (!usd || !eur) throw new Error("永豐牌告缺少美元或歐元");
-  return bankResult("sinopac", convertBoardTime(time[1]), quote(usd.DataValue2, usd.DataValue3), quote(eur.DataValue2, eur.DataValue3));
+  return bankResult(
+    "sinopac",
+    convertBoardTime(time[1]),
+    quote(usd.DataValue2, Number(usd.DataValue3) - 0.03),
+    quote(eur.DataValue2, Number(eur.DataValue3) - 0.06)
+  );
 }
 
 function parseFirst(html) {
@@ -166,7 +170,8 @@ function spotFirst(html, code) {
   var re = new RegExp('alt="[^"]*' + code + '[^"]*"[\\s\\S]{0,2500}?(?:Spot|即期)</td>[\\s\\S]{0,600}?(\\d+\\.\\d+)[\\s\\S]{0,400}?(\\d+\\.\\d+)');
   var found = html.match(re);
   if (!found) throw new Error("找不到第一銀行 " + code + " 即期匯率");
-  return quote(found[1], found[2]);
+  var cut = code === "USD" ? 0.03 : 0.05;
+  return quote(Number(found[1]) + cut, Number(found[2]) - cut);
 }
 
 function bankResult(id, quotedAt, usd, eur) {
@@ -181,8 +186,8 @@ function bankResult(id, quotedAt, usd, eur) {
       "USD/NTD": usd,
       "EUR/NTD": eur,
       "EUR/USD": {
-        buy: round6(eur.buy / usd.sell),
-        sell: round6(eur.sell / usd.buy),
+        buy: round6(eur.sell / usd.buy),
+        sell: round6(eur.buy / usd.sell),
         mid: round6(((eur.buy + eur.sell) / 2) / ((usd.buy + usd.sell) / 2))
       }
     }
@@ -272,24 +277,33 @@ function emptySnapshot(now) {
   };
 }
 
-function appendHistory(previous, fetchedAt, banks) {
-  var date = String(fetchedAt).slice(0, 10);
-  var sells = {};
-  banks.forEach(function (bank) {
-    if (!bank.pairs) return;
-    var row = {};
-    ["EUR/USD", "EUR/NTD", "USD/NTD"].forEach(function (key) {
-      var pair = bank.pairs[key];
-      if (pair && Number(pair.sell) > 0) row[key] = pair.sell;
-    });
-    if (Object.keys(row).length) sells[bank.id] = row;
-  });
+function recordMorning(previous, fetchedAt, banks, trigger, started) {
   var history = ((previous && previous.history) || []).filter(function (row) {
-    return row && row.date && row.date !== date;
+    return row && row.date && row.banks;
   });
-  if (Object.keys(sells).length) history.push({ date: date, fetchedAt: fetchedAt, banks: sells });
-  history.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
-  return history;
+  var today = started.date;
+  var already = history.some(function (row) { return row.date === today; });
+  if (trigger === "schedule" && started.hour === 9 && !already) {
+    var sells = {};
+    banks.forEach(function (bank) {
+      if (bank.error || !bank.pairs) return;
+      var row = {};
+      ["EUR/USD", "EUR/NTD", "USD/NTD"].forEach(function (key) {
+        var pair = bank.pairs[key];
+        if (pair && Number(pair.sell) > 0) row[key] = pair.sell;
+      });
+      if (Object.keys(row).length) sells[bank.id] = row;
+    });
+    if (Object.keys(sells).length) {
+      history.push({ date: today, fetchedAt: fetchedAt, banks: sells });
+      history.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+      already = true;
+    }
+  }
+  var scheduledDate = previous && previous.lastScheduledDate ? previous.lastScheduledDate : null;
+  if (trigger === "schedule" && (started.hour > 9 || already)) scheduledDate = today;
+  if (trigger === "startup" && started.hour > 9) scheduledDate = today;
+  return { history: history, scheduledDate: scheduledDate };
 }
 
 function withNext(data, now) {

@@ -26,7 +26,7 @@
       var(--paper);
     font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 32px 20px 64px; }
   header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 22px; }
   .eyebrow { margin: 0 0 6px; letter-spacing: 0.14em; font-size: 12px; color: var(--gold); }
   h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: 0.02em; }
@@ -61,13 +61,55 @@
   td.pair { font-weight: 700; white-space: nowrap; }
   .quote { font-variant-numeric: tabular-nums; }
   .quote b { font-size: 18px; font-weight: 700; }
-  .daily-title { margin: 22px 0 10px; font-size: 20px; }
+  .daily-title { margin: 22px 0 4px; font-size: 20px; }
+  .daily-note { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
   table.history { min-width: 980px; }
   table.history th, table.history td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 8px 10px; }
   table.history th.date, table.history td.date { text-align: center; background: #f6e27a; font-weight: 700; position: sticky; left: 0; }
   table.history th.group { text-align: center; background: #d7eef8; }
   table.history th.sub { text-align: center; background: #d9efd6; font-size: 13px; }
   table.history td.num { font-weight: 600; }
+  .month-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+  .month-nav span, .month-nav strong { color: var(--muted); font-size: 14px; }
+  .month-nav button { padding: 8px 14px; font-size: 14px; }
+  .month-nav button.active { background: #1d6b4a; }
+  .cost-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 280px));
+    gap: 12px;
+    margin: 22px 0 8px;
+  }
+  .cost-panel label {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+  }
+  .cost-panel span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .cost-panel input, table.eval input {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    background: #fff;
+    color: var(--ink);
+  }
+  table.eval { min-width: 1280px; }
+  table.eval th, table.eval td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 8px 10px; }
+  table.eval th.date, table.eval td.date { text-align: center; background: #f6e27a; font-weight: 700; position: sticky; left: 0; }
+  table.eval th.group { text-align: center; background: #d7eef8; }
+  table.eval th.sub { text-align: center; background: #eef6fb; font-size: 12px; font-weight: 600; color: var(--muted); }
+  table.eval td.num { font-weight: 600; }
+  table.eval td.quote-cell { min-width: 120px; }
+  table.eval td.warn-blue { background: #2f6fed; color: #fff; font-weight: 700; text-align: center; }
+  table.eval td.warn-yellow { background: #ffe14a; font-weight: 700; text-align: center; }
+  table.eval td.warn-green { background: #d9efd6; text-align: center; }
+  table.eval td.warn-red { background: #f4c7c3; font-weight: 700; text-align: center; }
+  table.eval td.act { text-align: center; white-space: normal; min-width: 180px; }
   .err { color: var(--sell); font-size: 13px; line-height: 1.5; }
   .banner { display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: #f8e8e4; color: var(--sell); }
   .links {
@@ -98,6 +140,7 @@
     header { flex-direction: column; align-items: stretch; }
     h1 { font-size: 30px; }
     .status article { display: block; }
+    .cost-panel { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -129,14 +172,34 @@
       </table>
     </section>
     <h2 class="daily-title">每日匯率</h2>
+    <p class="daily-note">每天台北時間 09:00 寫入一次。寫入後就固定，手動更新不會改這張表。本月直接顯示；從 2026 年 12 月起的月份，先點年份，再點月份。</p>
+    <div id="month-nav" class="month-nav"></div>
     <section class="board">
       <table class="history">
         <thead id="daily-head"></thead>
         <tbody id="daily-body"></tbody>
       </table>
     </section>
+    <h2 class="daily-title">匯率評估</h2>
+    <p class="daily-note">以每日匯率的 EMC永豐 EUR to USD 計算。僅 2026-11-02 至 2026-12-31 啟用。P 大於 0 換一筆 10 萬歐元並承作一筆遠匯；P 小於 -3% 停損做一筆遠匯；R 小於 -1% 做一筆遠匯。</p>
+    <section class="cost-panel">
+      <label>
+        <span>現有資金成本</span>
+        <input id="capital-cost" type="text" inputmode="decimal" placeholder="例如 1.0760" autocomplete="off">
+      </label>
+      <label>
+        <span>上月出貨成本</span>
+        <input id="ship-cost" type="text" inputmode="decimal" placeholder="例如 1.1128" autocomplete="off">
+      </label>
+    </section>
+    <section class="board">
+      <table class="eval">
+        <thead id="eval-head"></thead>
+        <tbody id="eval-body"></tbody>
+      </table>
+    </section>
     <footer>
-      EUR to USD 由同一張牌告交叉計算：歐元賣出 ÷ 美元買入。數字只供參考，實際成交以各銀行當下匯率為準。
+      數字採用各銀行網銀／數位通路優惠匯率。EUR to USD 以優惠的歐元買進 ÷ 美元賣出計算。只供參考，實際成交以各銀行當下匯率為準。
       <div id="sources"></div>
     </footer>
   </main>
@@ -159,6 +222,97 @@ const dailyCols = [
 ];
 const refreshBtn = document.querySelector("#refresh");
 const banner = document.querySelector("#banner");
+const costKey = "fx-cost-inputs";
+const quoteKey = "fx-bank-quotes";
+const capitalAlert = 0.03;
+const fiveDayAlert = 0.01;
+const evalDateFrom = 261102;
+const evalDateTo = 261231;
+let currentHistory = [];
+let selectedYear = null;
+let selectedMonth = null;
+let monthView = "table";
+
+function monthPrefix(year, month) {
+  return year + "-" + String(month).padStart(2, "0");
+}
+
+function currentYearMonth() {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit" }).formatToParts(new Date());
+  const get = function (type) { return parts.find(function (part) { return part.type === type; }).value; };
+  return { year: Number(get("year")), month: Number(get("month")) };
+}
+
+function ensureMonthSelection() {
+  if (selectedYear && selectedMonth) return;
+  const now = currentYearMonth();
+  selectedYear = now.year;
+  selectedMonth = now.month;
+}
+
+const historyStartYear = 2026;
+const historyStartMonth = 12;
+
+function monthAllowed(year, month) {
+  if (year < historyStartYear) return false;
+  if (year === historyStartYear && month < historyStartMonth) return false;
+  const now = currentYearMonth();
+  if (year > now.year) return false;
+  if (year === now.year && month > now.month) return false;
+  return true;
+}
+
+function historyYears(history) {
+  const years = {};
+  const now = currentYearMonth();
+  if (now.year >= historyStartYear) years[now.year] = true;
+  (history || []).forEach(function (row) {
+    const year = Number(String(row.date || "").slice(0, 4));
+    if (year >= historyStartYear) years[year] = true;
+  });
+  return Object.keys(years).map(Number).sort(function (a, b) { return b - a; });
+}
+
+function monthsForYear(year) {
+  const months = [];
+  for (let month = 1; month <= 12; month++) {
+    if (monthAllowed(year, month)) months.push(month);
+  }
+  return months;
+}
+
+function rowsInSelectedMonth(history) {
+  ensureMonthSelection();
+  const prefix = monthPrefix(selectedYear, selectedMonth);
+  return (history || []).filter(function (row) {
+    const date = String(row.date || "");
+    return date >= "2026-12-01" && date.indexOf(prefix) === 0;
+  });
+}
+
+function renderMonthNav(history) {
+  ensureMonthSelection();
+  const box = document.querySelector("#month-nav");
+  if (!box) return;
+  if (monthView === "years") {
+    box.innerHTML = '<span>先選年份</span>' + historyYears(history).map(function (year) {
+      return '<button type="button" data-year="' + year + '">' + year + '年</button>';
+    }).join("");
+    return;
+  }
+  if (monthView === "months") {
+    let buttons = '<button type="button" data-back="years">回年份</button><span>' + selectedYear + '年，再選月份</span>';
+    monthsForYear(selectedYear).forEach(function (month) {
+      buttons += '<button type="button" data-month="' + month + '"' + (month === selectedMonth ? ' class="active"' : "") + '>' + month + '月</button>';
+    });
+    box.innerHTML = buttons;
+    return;
+  }
+  box.innerHTML = '<strong>' + selectedYear + '年' + selectedMonth + '月</strong><button type="button" data-open="years">查看其他月份</button>';
+}
+let capitalCost = "";
+let shipCost = "";
+let bankQuotes = {};
 
 const officialPages = {
   cathay: "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
@@ -188,6 +342,177 @@ function compactDate(iso) {
   return found[1].slice(2) + found[2] + found[3];
 }
 
+function parseCost(value) {
+  const text = String(value == null ? "" : value).trim();
+  if (!text) return null;
+  const n = Number(text);
+  return Number.isFinite(n) ? n : null;
+}
+
+function pct(value) {
+  if (value === null || value === undefined || !Number.isFinite(value)) return "";
+  return (value * 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+}
+
+function dateCode(iso) {
+  const text = compactDate(iso);
+  const n = Number(text);
+  return Number.isFinite(n) ? n : null;
+}
+
+function dayRate(row) {
+  const rates = row && row.banks && row.banks.sinopac;
+  const value = rates ? Number(rates["EUR/USD"]) : NaN;
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function inEvalWindow(iso) {
+  const code = dateCode(iso);
+  return code !== null && code >= evalDateFrom && code <= evalDateTo;
+}
+
+function warnClass(text) {
+  if (text === "換匯") return "warn-blue";
+  if (text === "遠匯") return "warn-yellow";
+  if (text === "正常") return "warn-green";
+  if (text === "停損" || text === "停損＋五日跌幅") return "warn-red";
+  return "";
+}
+
+function evalWarning(p, r) {
+  const pNum = p !== null;
+  const rNum = r !== null;
+  if (!pNum && !rNum) return "";
+  if (pNum && p > 0) return "換匯";
+  if (pNum && p < -capitalAlert && rNum && r < -fiveDayAlert) return "停損＋五日跌幅";
+  if (pNum && p < -capitalAlert) return "停損";
+  if (rNum && r < -fiveDayAlert) return "遠匯";
+  if (!pNum || !rNum) return "";
+  return "正常";
+}
+
+function evalAction(row, p, r) {
+  const h = dayRate(row);
+  if (h === null || !inEvalWindow(row.date)) return "";
+  if (p !== null && p > 0) return "換一筆10萬歐元並承作一筆遠匯";
+  if (p !== null && p < -capitalAlert && r !== null && r < -fiveDayAlert) return "停損做一筆遠匯，五日跌幅再做一筆遠匯";
+  if (p !== null && p < -capitalAlert) return "停損做一筆遠匯";
+  if (r !== null && r < -fiveDayAlert) return "做一筆遠匯";
+  if (p === null || r === null) return "資料不足";
+  return "不承作";
+}
+
+function buildEvalRows(history) {
+  const list = (history || []).slice().sort(function (a, b) {
+    return String(a.date).localeCompare(String(b.date));
+  });
+  const capital = parseCost(capitalCost);
+  const ship = parseCost(shipCost);
+  return list.map(function (row, index) {
+    const h = dayRate(row);
+    const dateOk = inEvalWindow(row.date);
+    const hOk = h !== null;
+    let p = null;
+    let q = null;
+    let r = null;
+    if (hOk && dateOk && capital !== null && capital > 0) p = h / capital - 1;
+    if (hOk && dateOk && ship !== null && ship > 0) q = h / ship - 1;
+    if (hOk && dateOk && index >= 5) {
+      let counted = 0;
+      for (let i = index - 5; i <= index; i++) {
+        if (dayRate(list[i]) !== null) counted += 1;
+      }
+      const base = dayRate(list[index - 5]);
+      if (counted === 6 && base !== null) r = h / base - 1;
+    }
+    return {
+      date: row.date,
+      h: h,
+      p: p,
+      q: q,
+      r: r,
+      warn: evalWarning(p, r),
+      action: evalAction(row, p, r)
+    };
+  });
+}
+
+function readCosts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(costKey) || "null");
+    if (saved && typeof saved === "object") {
+      capitalCost = saved.capitalCost || "";
+      shipCost = saved.shipCost || "";
+    }
+  } catch (err) {}
+  try {
+    const savedQuotes = JSON.parse(localStorage.getItem(quoteKey) || "null");
+    if (savedQuotes && typeof savedQuotes === "object") bankQuotes = savedQuotes;
+  } catch (err) {}
+  const capitalInput = document.querySelector("#capital-cost");
+  const shipInput = document.querySelector("#ship-cost");
+  if (capitalInput) capitalInput.value = capitalCost;
+  if (shipInput) shipInput.value = shipCost;
+}
+
+function saveCosts() {
+  try {
+    localStorage.setItem(costKey, JSON.stringify({ capitalCost: capitalCost, shipCost: shipCost }));
+  } catch (err) {}
+}
+
+function saveQuotes() {
+  try { localStorage.setItem(quoteKey, JSON.stringify(bankQuotes)); } catch (err) {}
+}
+
+function renderEval(history) {
+  document.querySelector("#eval-head").innerHTML =
+    '<tr>' +
+      '<th class="date" rowspan="2">日期</th>' +
+      '<th class="group" rowspan="2">永豐 EUR to USD</th>' +
+      '<th class="group" rowspan="2">現有資金成本</th>' +
+      '<th class="group" rowspan="2">上月出貨成本</th>' +
+      '<th class="group">較資金成本差異</th>' +
+      '<th class="group">較出貨匯率差異</th>' +
+      '<th class="group">近5個交易日累計漲跌幅</th>' +
+      '<th class="group" rowspan="2">匯率預警</th>' +
+      '<th class="group" rowspan="2">承作評估</th>' +
+      '<th class="group" rowspan="2">銀行通報報價</th>' +
+    '</tr>' +
+    '<tr>' +
+      '<th class="sub">僅11、12月啟用預警<br>警戒跌幅 3.00%</th>' +
+      '<th class="sub">相對上月出貨成本</th>' +
+      '<th class="sub">5日警戒跌幅 1.00%</th>' +
+    '</tr>';
+  const now = currentYearMonth();
+  const prefix = monthPrefix(selectedYear || now.year, selectedMonth || now.month);
+  const rows = buildEvalRows(history).filter(function (row) {
+    return String(row.date || "").indexOf(prefix) === 0;
+  });
+  if (!rows.length) {
+    document.querySelector("#eval-body").innerHTML = '<tr><td class="date">—</td><td colspan="9">這個月尚無每日紀錄</td></tr>';
+    return;
+  }
+  const capitalText = parseCost(capitalCost) !== null ? money(parseCost(capitalCost), 4) : "—";
+  const shipText = parseCost(shipCost) !== null ? money(parseCost(shipCost), 4) : "—";
+  document.querySelector("#eval-body").innerHTML = rows.map(function (row) {
+    const quoteValue = bankQuotes[row.date] ? String(bankQuotes[row.date]) : "";
+    const warn = row.warn ? '<td class="' + warnClass(row.warn) + '">' + row.warn + '</td>' : '<td></td>';
+    return '<tr>' +
+      '<td class="date">' + compactDate(row.date) + '</td>' +
+      '<td class="num">' + (row.h !== null ? money(row.h, 4) : "—") + '</td>' +
+      '<td class="num">' + capitalText + '</td>' +
+      '<td class="num">' + shipText + '</td>' +
+      '<td class="num">' + pct(row.p) + '</td>' +
+      '<td class="num">' + pct(row.q) + '</td>' +
+      '<td class="num">' + pct(row.r) + '</td>' +
+      warn +
+      '<td class="act">' + (row.action || "") + '</td>' +
+      '<td class="quote-cell"><input data-quote-date="' + row.date + '" type="text" inputmode="decimal" value="' + quoteValue.replace(/"/g, "") + '" placeholder="選填" autocomplete="off"></td>' +
+    '</tr>';
+  }).join("");
+}
+
 function renderDaily(rows) {
   const group = dailyBanks.map(function (bank) {
     return '<th class="group" colspan="3">' + bank[1] + '</th>';
@@ -198,9 +523,9 @@ function renderDaily(rows) {
     }).join("");
   }).join("");
   document.querySelector("#daily-head").innerHTML = '<tr><th class="date" rowspan="2">日期</th>' + group + '</tr><tr>' + sub + '</tr>';
-  const list = (rows || []).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+  const list = rowsInSelectedMonth(rows).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
   if (!list.length) {
-    document.querySelector("#daily-body").innerHTML = '<tr><td class="date">—</td><td colspan="12">尚無每日紀錄</td></tr>';
+    document.querySelector("#daily-body").innerHTML = '<tr><td class="date">—</td><td colspan="12">這個月尚無每日紀錄</td></tr>';
     return;
   }
   document.querySelector("#daily-body").innerHTML = list.map(function (row) {
@@ -218,7 +543,10 @@ function renderDaily(rows) {
 
 function render(data) {
   document.querySelector("#fetched").textContent = data.fetchedAt || "尚無資料";
-  renderDaily(data.history || []);
+  currentHistory = data.history || [];
+  renderMonthNav(currentHistory);
+  renderDaily(currentHistory);
+  renderEval(currentHistory);
   const banks = data.banks || [];
   document.querySelector("#head").innerHTML = ["<th>幣別</th>"].concat(banks.map(function (bank) {
     const when = bank.quotedAt ? bank.quotedAt : "時間未知";
@@ -268,6 +596,46 @@ function ask(method) {
       refreshBtn.textContent = "手動更新";
     })[method]();
 }
+
+readCosts();
+renderMonthNav([]);
+renderEval([]);
+document.querySelector("#month-nav").addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.getAttribute("data-open") === "years") monthView = "years";
+  else if (button.getAttribute("data-back") === "years") monthView = "years";
+  else if (button.getAttribute("data-year")) {
+    selectedYear = Number(button.getAttribute("data-year"));
+    monthView = "months";
+  } else if (button.getAttribute("data-month")) {
+    selectedMonth = Number(button.getAttribute("data-month"));
+    monthView = "table";
+  }
+  renderMonthNav(currentHistory);
+  renderDaily(currentHistory);
+  renderEval(currentHistory);
+});
+document.querySelector("#capital-cost").addEventListener("input", function (event) {
+  capitalCost = event.target.value;
+  saveCosts();
+  renderEval(currentHistory);
+});
+document.querySelector("#ship-cost").addEventListener("input", function (event) {
+  shipCost = event.target.value;
+  saveCosts();
+  renderEval(currentHistory);
+});
+document.querySelector("#eval-body").addEventListener("change", function (event) {
+  const input = event.target;
+  if (!input || !input.getAttribute("data-quote-date")) return;
+  const date = input.getAttribute("data-quote-date");
+  const value = String(input.value || "").trim();
+  if (value) bankQuotes[date] = value;
+  else delete bankQuotes[date];
+  saveQuotes();
+  renderEval(currentHistory);
+});
 
 refreshBtn.addEventListener("click", function () {
   refreshBtn.disabled = true;
