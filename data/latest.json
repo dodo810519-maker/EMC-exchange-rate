@@ -7,7 +7,7 @@
                   {
                       "id":  "cathay",
                       "name":  "國泰世華銀行",
-                      "quotedAt":  "2026-12-23 20:43:44",
+                      "quotedAt":  "2026-12-23 21:50:41",
                       "basis":  "數位通路優惠",
                       "error":  null,
                       "sourceUrl":  "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
@@ -18,22 +18,22 @@
                                                     "mid":  33.11
                                                 },
                                     "EUR/NTD":  {
-                                                    "sell":  35.55,
-                                                    "buy":  35.17,
-                                                    "mid":  35.36
+                                                    "sell":  35.52,
+                                                    "buy":  35.14,
+                                                    "mid":  35.33
                                                 },
                                     "EUR/USD":  {
-                                                    "sell":  1.059976,
-                                                    "buy":  1.075969,
+                                                    "sell":  1.059072,
+                                                    "buy":  1.075061,
                                                     "basis":  "由同一張優惠牌告交叉計算：賣出 = 歐元買入 / 美元賣出，買入 = 歐元賣出 / 美元買入",
-                                                    "mid":  1.067955
+                                                    "mid":  1.067049
                                                 }
                                 }
                   },
                   {
                       "id":  "esun",
                       "name":  "玉山銀行",
-                      "quotedAt":  "2026-12-23 20:43:20",
+                      "quotedAt":  "2026-12-23 21:50:40",
                       "basis":  "網銀/App優惠",
                       "error":  null,
                       "sourceUrl":  "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
@@ -44,15 +44,15 @@
                                                     "mid":  33.1
                                                 },
                                     "EUR/NTD":  {
-                                                    "sell":  35.44,
-                                                    "buy":  35.28,
-                                                    "mid":  35.36
+                                                    "sell":  35.41,
+                                                    "buy":  35.25,
+                                                    "mid":  35.33
                                                 },
                                     "EUR/USD":  {
-                                                    "sell":  1.06525,
-                                                    "buy":  1.07131,
+                                                    "sell":  1.064344,
+                                                    "buy":  1.070403,
                                                     "basis":  "由同一張優惠牌告交叉計算：賣出 = 歐元買入 / 美元賣出，買入 = 歐元賣出 / 美元買入",
-                                                    "mid":  1.068278
+                                                    "mid":  1.067372
                                                 }
                                 }
                   },
@@ -109,8 +109,8 @@
                                 }
                   }
               ],
-    "fetchedAtIso":  "2026-12-23T20:43:22.1507608+08:00",
-    "fetchedAt":  "2026-12-23 20:43:22",
+    "fetchedAtIso":  "2026-12-23T21:50:18.8267863+08:00",
+    "fetchedAt":  "2026-12-23 21:50:18",
     "freshCount":  4,
     "lastScheduledDate":  "2026-12-23",
     "history":  [

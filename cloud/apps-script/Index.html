@@ -20,13 +20,14 @@
   body {
     margin: 0;
     min-height: 100vh;
+    overflow-x: auto;
     color: var(--ink);
     background:
       radial-gradient(1200px 500px at 10% -10%, #efe4cc 0%, transparent 55%),
       var(--paper);
     font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
   }
-  .wrap { max-width: 1380px; margin: 0 auto; padding: 32px 20px 64px; }
+  .wrap { max-width: 1560px; margin: 0 auto; padding: 32px 20px 64px; }
   header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 22px; }
   .eyebrow { margin: 0 0 6px; letter-spacing: 0.14em; font-size: 12px; color: var(--gold); }
   h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: 0.02em; }
@@ -53,22 +54,31 @@
   .status article { display: inline-block; min-width: 280px; padding: 16px 18px; }
   .status span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
   .status strong { font-size: 18px; font-variant-numeric: tabular-nums; }
-  .board { overflow: auto; }
+  .board { overflow: visible; }
   table { width: 100%; border-collapse: collapse; min-width: 760px; }
   th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
   th { font-weight: 700; background: #faf7f0; }
+  .board thead th { position: sticky; top: 0; z-index: 2; }
   th small { display: block; margin-top: 4px; color: var(--muted); font-weight: 500; font-size: 12px; }
   td.pair { font-weight: 700; white-space: nowrap; }
   .quote { font-variant-numeric: tabular-nums; }
   .quote b { font-size: 18px; font-weight: 700; }
   .daily-title { margin: 22px 0 4px; font-size: 20px; }
-  .daily-note { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
-  table.history { min-width: 980px; }
-  table.history th, table.history td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 8px 10px; }
-  table.history th.date, table.history td.date { text-align: center; background: #f6e27a; font-weight: 700; position: sticky; left: 0; }
-  table.history th.group { text-align: center; background: #d7eef8; }
-  table.history th.sub { text-align: center; background: #d9efd6; font-size: 13px; }
+  .daily-note { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  table.history, table.eval { border-collapse: separate; border-spacing: 0; }
+  table.history { min-width: 1080px; }
+  table.history th, table.history td { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 9px 10px; border-right: 1px solid #e4ddd0; border-bottom: 1px solid #e4ddd0; vertical-align: middle; }
+  table.history thead th { position: sticky; z-index: 2; }
+  table.history thead tr:first-child th { top: 0; }
+  table.history thead tr:nth-child(2) th { top: 40px; }
+  table.history th.date, table.history td.date { text-align: center; background: #f6e27a; font-weight: 700; position: sticky; left: 0; z-index: 3; }
+  table.history th.date { z-index: 5; top: 0; }
+  table.history th.group { text-align: center; background: #cfe8f6; border-left: 2px solid #8fb9d4; height: 40px; }
+  table.history th.sub { text-align: center; background: #e7f4df; font-size: 12px; }
+  table.history th.bank-start, table.history td.bank-start { border-left: 2px solid #8fb9d4; }
   table.history td.num { font-weight: 600; }
+  table.history tbody tr:nth-child(even) td.num { background: #f7f4ee; }
+  table.history tbody tr:hover td.num { background: #eef6fb; }
   .month-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
   .month-nav span, .month-nav strong { color: var(--muted); font-size: 14px; }
   .month-nav button { padding: 8px 14px; font-size: 14px; }
@@ -99,17 +109,24 @@
     color: var(--ink);
   }
   table.eval { min-width: 1280px; }
-  table.eval th, table.eval td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 8px 10px; }
-  table.eval th.date, table.eval td.date { text-align: center; background: #f6e27a; font-weight: 700; position: sticky; left: 0; }
-  table.eval th.group { text-align: center; background: #d7eef8; }
-  table.eval th.sub { text-align: center; background: #eef6fb; font-size: 12px; font-weight: 600; color: var(--muted); }
+  table.eval th, table.eval td { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 9px 10px; vertical-align: middle; border-right: 1px solid #e4ddd0; border-bottom: 1px solid #e4ddd0; }
+  table.eval thead th { position: sticky; z-index: 2; }
+  table.eval thead tr:first-child th { top: 0; }
+  table.eval thead tr:nth-child(2) th { top: 40px; }
+  table.eval th.date, table.eval td.date { text-align: center; background: #f6e27a; font-weight: 700; position: sticky; left: 0; z-index: 3; }
+  table.eval th.date { z-index: 5; top: 0; }
+  table.eval thead tr:first-child th.group { height: 40px; }
+  table.eval th.group { text-align: center; background: #cfe8f6; white-space: nowrap; }
+  table.eval th.sub { text-align: center; background: #eef6fb; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; line-height: 1.45; }
   table.eval td.num { font-weight: 600; }
+  table.eval tbody tr:nth-child(even) td.num, table.eval tbody tr:nth-child(even) td.act, table.eval tbody tr:nth-child(even) td.quote-cell { background: #f7f4ee; }
+  table.eval tbody tr:hover td.num, table.eval tbody tr:hover td.act, table.eval tbody tr:hover td.quote-cell { background: #eef6fb; }
   table.eval td.quote-cell { min-width: 120px; }
   table.eval td.warn-blue { background: #2f6fed; color: #fff; font-weight: 700; text-align: center; }
   table.eval td.warn-yellow { background: #ffe14a; font-weight: 700; text-align: center; }
   table.eval td.warn-green { background: #d9efd6; text-align: center; }
   table.eval td.warn-red { background: #f4c7c3; font-weight: 700; text-align: center; }
-  table.eval td.act { text-align: center; white-space: normal; min-width: 180px; }
+  table.eval td.act { text-align: center; white-space: normal; min-width: 168px; max-width: 196px; line-height: 1.35; }
   .err { color: var(--sell); font-size: 13px; line-height: 1.5; }
   .banner { display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: #f8e8e4; color: var(--sell); }
   .links {
@@ -181,7 +198,7 @@
       </table>
     </section>
     <h2 class="daily-title">匯率評估</h2>
-    <p class="daily-note">以每日匯率的 EMC永豐 EUR to USD 計算。僅 2026-11-02 至 2026-12-31 啟用。P 大於 0 換一筆 10 萬歐元並承作一筆遠匯；P 小於 -3% 停損做一筆遠匯；R 小於 -1% 做一筆遠匯。</p>
+    <p class="daily-note">以每日匯率的 EMC永豐 EUR to USD 計算。承作規則：資金成本差異 大於 0 換一筆 10 萬歐元並承作一筆遠匯；資金成本差異 小於 -3% 停損做一筆遠匯；近5個交易日累計漲跌幅 小於 -1% 做一筆遠匯。</p>
     <section class="cost-panel">
       <label>
         <span>現有資金成本</span>
@@ -472,17 +489,17 @@ function renderEval(history) {
       '<th class="group" rowspan="2">永豐 EUR to USD</th>' +
       '<th class="group" rowspan="2">現有資金成本</th>' +
       '<th class="group" rowspan="2">上月出貨成本</th>' +
-      '<th class="group">較資金成本差異</th>' +
-      '<th class="group">較出貨匯率差異</th>' +
+      '<th class="group">資金成本差異</th>' +
+      '<th class="group">出貨匯率差異</th>' +
       '<th class="group">近5個交易日累計漲跌幅</th>' +
       '<th class="group" rowspan="2">匯率預警</th>' +
       '<th class="group" rowspan="2">承作評估</th>' +
       '<th class="group" rowspan="2">銀行通報報價</th>' +
     '</tr>' +
     '<tr>' +
-      '<th class="sub">僅11、12月啟用預警<br>警戒跌幅 3.00%</th>' +
-      '<th class="sub">相對上月出貨成本</th>' +
-      '<th class="sub">5日警戒跌幅 1.00%</th>' +
+      '<th class="sub">永豐 EUR to USD<br>/ 現有資金成本</th>' +
+      '<th class="sub">永豐 EUR to USD<br>/ 上月出貨成本</th>' +
+      '<th class="sub">永豐 EUR to USD<br>/ 前5個交易日</th>' +
     '</tr>';
   const now = currentYearMonth();
   const prefix = monthPrefix(selectedYear || now.year, selectedMonth || now.month);
@@ -517,9 +534,11 @@ function renderDaily(rows) {
   const group = dailyBanks.map(function (bank) {
     return '<th class="group" colspan="3">' + bank[1] + '</th>';
   }).join("");
-  const sub = dailyBanks.map(function () {
-    return dailyCols.map(function (col) {
-      return '<th class="sub">' + col[1] + '</th>';
+  const sub = dailyBanks.map(function (bank) {
+    return dailyCols.map(function (col, colIndex) {
+      const classes = ["sub"];
+      if (colIndex === 0) classes.push("bank-start");
+      return '<th class="' + classes.join(" ") + '">' + col[1] + '</th>';
     }).join("");
   }).join("");
   document.querySelector("#daily-head").innerHTML = '<tr><th class="date" rowspan="2">日期</th>' + group + '</tr><tr>' + sub + '</tr>';
@@ -531,10 +550,12 @@ function renderDaily(rows) {
   document.querySelector("#daily-body").innerHTML = list.map(function (row) {
     const cells = dailyBanks.map(function (bank) {
       const rates = (row.banks && row.banks[bank[0]]) || {};
-      return dailyCols.map(function (col) {
+      return dailyCols.map(function (col, colIndex) {
         const value = rates[col[0]];
         const text = Number(value) > 0 ? money(value, col[2]) : "—";
-        return '<td class="num">' + text + '</td>';
+        const classes = ["num"];
+        if (colIndex === 0) classes.push("bank-start");
+        return '<td class="' + classes.join(" ") + '">' + text + '</td>';
       }).join("");
     }).join("");
     return '<tr><td class="date">' + compactDate(row.date) + '</td>' + cells + '</tr>';
