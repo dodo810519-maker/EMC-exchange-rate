@@ -1,560 +1,553 @@
 {
-    "nextAutoUpdate":  "2026-12-24 09:00",
-    "trigger":  "manual",
-    "bankCount":  4,
-    "keptCount":  4,
-    "banks":  [
-                  {
-                      "id":  "cathay",
-                      "name":  "國泰世華銀行",
-                      "quotedAt":  "2026-12-23 21:50:41",
-                      "basis":  "數位通路優惠",
-                      "error":  null,
-                      "sourceUrl":  "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
-                      "pairs":  {
-                                    "USD/NTD":  {
-                                                    "sell":  33.18,
-                                                    "buy":  33.04,
-                                                    "mid":  33.11
-                                                },
-                                    "EUR/NTD":  {
-                                                    "sell":  35.52,
-                                                    "buy":  35.14,
-                                                    "mid":  35.33
-                                                },
-                                    "EUR/USD":  {
-                                                    "sell":  1.059072,
-                                                    "buy":  1.075061,
-                                                    "basis":  "由同一張優惠牌告交叉計算：賣出 = 歐元買入 / 美元賣出，買入 = 歐元賣出 / 美元買入",
-                                                    "mid":  1.067049
-                                                }
-                                }
-                  },
-                  {
-                      "id":  "esun",
-                      "name":  "玉山銀行",
-                      "quotedAt":  "2026-12-23 21:50:40",
-                      "basis":  "網銀/App優惠",
-                      "error":  null,
-                      "sourceUrl":  "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
-                      "pairs":  {
-                                    "USD/NTD":  {
-                                                    "sell":  33.119,
-                                                    "buy":  33.081,
-                                                    "mid":  33.1
-                                                },
-                                    "EUR/NTD":  {
-                                                    "sell":  35.41,
-                                                    "buy":  35.25,
-                                                    "mid":  35.33
-                                                },
-                                    "EUR/USD":  {
-                                                    "sell":  1.064344,
-                                                    "buy":  1.070403,
-                                                    "basis":  "由同一張優惠牌告交叉計算：賣出 = 歐元買入 / 美元賣出，買入 = 歐元賣出 / 美元買入",
-                                                    "mid":  1.067372
-                                                }
-                                }
-                  },
-                  {
-                      "id":  "sinopac",
-                      "name":  "永豐銀行",
-                      "quotedAt":  "2026-12-23 15:30:37",
-                      "basis":  "網銀優惠",
-                      "error":  null,
-                      "sourceUrl":  "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
-                      "pairs":  {
-                                    "USD/NTD":  {
-                                                    "sell":  33.145,
-                                                    "buy":  33.063,
-                                                    "mid":  33.104
-                                                },
-                                    "EUR/NTD":  {
-                                                    "sell":  35.5122,
-                                                    "buy":  35.1902,
-                                                    "mid":  35.3512
-                                                },
-                                    "EUR/USD":  {
-                                                    "sell":  1.061705,
-                                                    "buy":  1.074077,
-                                                    "basis":  "由同一張優惠牌告交叉計算：賣出 = 歐元買入 / 美元賣出，買入 = 歐元賣出 / 美元買入",
-                                                    "mid":  1.067883
-                                                }
-                                }
-                  },
-                  {
-                      "id":  "first",
-                      "name":  "第一銀行",
-                      "quotedAt":  "2026-12-23 16:03:41",
-                      "basis":  "數位通路優惠",
-                      "error":  null,
-                      "sourceUrl":  "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none",
-                      "pairs":  {
-                                    "USD/NTD":  {
-                                                    "sell":  33.12,
-                                                    "buy":  33.08,
-                                                    "mid":  33.1
-                                                },
-                                    "EUR/NTD":  {
-                                                    "sell":  35.504,
-                                                    "buy":  35.204,
-                                                    "mid":  35.354
-                                                },
-                                    "EUR/USD":  {
-                                                    "sell":  1.062923,
-                                                    "buy":  1.073277,
-                                                    "basis":  "由同一張優惠牌告交叉計算：賣出 = 歐元買入 / 美元賣出，買入 = 歐元賣出 / 美元買入",
-                                                    "mid":  1.068097
-                                                }
-                                }
-                  }
-              ],
-    "fetchedAtIso":  "2026-12-23T21:50:18.8267863+08:00",
-    "fetchedAt":  "2026-12-23 21:50:18",
-    "freshCount":  4,
-    "lastScheduledDate":  "2026-12-23",
-    "history":  [
-                    {
-                        "date":  "2026-12-01",
-                        "fetchedAt":  "2026-12-01 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.088,
-                                                     "EUR/NTD":  35.812,
-                                                     "USD/NTD":  32.916
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0885,
-                                                   "EUR/NTD":  35.81,
-                                                   "USD/NTD":  32.92
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.08801,
-                                                      "EUR/NTD":  35.8159,
-                                                      "USD/NTD":  32.914
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0828,
-                                                    "EUR/NTD":  35.666,
-                                                    "USD/NTD":  32.886
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-02",
-                        "fetchedAt":  "2026-12-02 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.085,
-                                                     "EUR/NTD":  35.718,
-                                                     "USD/NTD":  32.92
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0854,
-                                                   "EUR/NTD":  35.73,
-                                                   "USD/NTD":  32.93
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.08461,
-                                                      "EUR/NTD":  35.718,
-                                                      "USD/NTD":  32.927
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0795,
-                                                    "EUR/NTD":  35.571,
-                                                    "USD/NTD":  32.9
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-03",
-                        "fetchedAt":  "2026-12-03 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0818,
-                                                     "EUR/NTD":  35.679,
-                                                     "USD/NTD":  32.985
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.082,
-                                                   "EUR/NTD":  35.67,
-                                                   "USD/NTD":  32.987
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.08165,
-                                                      "EUR/NTD":  35.6846,
-                                                      "USD/NTD":  32.984
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0771,
-                                                    "EUR/NTD":  35.555,
-                                                    "USD/NTD":  32.958
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-04",
-                        "fetchedAt":  "2026-12-04 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.08,
-                                                     "EUR/NTD":  35.535,
-                                                     "USD/NTD":  32.903
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0798,
-                                                   "EUR/NTD":  35.57,
-                                                   "USD/NTD":  32.93
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.07996,
-                                                      "EUR/NTD":  35.5639,
-                                                      "USD/NTD":  32.929
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0747,
-                                                    "EUR/NTD":  35.402,
-                                                    "USD/NTD":  32.89
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-07",
-                        "fetchedAt":  "2026-12-07 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0822,
-                                                     "EUR/NTD":  35.709,
-                                                     "USD/NTD":  33
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0828,
-                                                   "EUR/NTD":  35.72,
-                                                   "USD/NTD":  33.01
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.08221,
-                                                      "EUR/NTD":  35.7251,
-                                                      "USD/NTD":  33.008
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0771,
-                                                    "EUR/NTD":  35.568,
-                                                    "USD/NTD":  32.966
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-08",
-                        "fetchedAt":  "2026-12-08 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.086,
-                                                     "EUR/NTD":  35.778,
-                                                     "USD/NTD":  32.945
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0869,
-                                                   "EUR/NTD":  35.83,
-                                                   "USD/NTD":  32.957
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.08596,
-                                                      "EUR/NTD":  35.7826,
-                                                      "USD/NTD":  32.947
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0812,
-                                                    "EUR/NTD":  35.649,
-                                                    "USD/NTD":  32.923
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-09",
-                        "fetchedAt":  "2026-12-09 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.085,
-                                                     "EUR/NTD":  35.788,
-                                                     "USD/NTD":  32.985
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0862,
-                                                   "EUR/NTD":  35.82,
-                                                   "USD/NTD":  32.985
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.08517,
-                                                      "EUR/NTD":  35.7931,
-                                                      "USD/NTD":  32.977
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.08,
-                                                    "EUR/NTD":  35.619,
-                                                    "USD/NTD":  32.93
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-10",
-                        "fetchedAt":  "2026-12-10 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0869,
-                                                     "EUR/NTD":  35.841,
-                                                     "USD/NTD":  32.976
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0882,
-                                                   "EUR/NTD":  35.92,
-                                                   "USD/NTD":  33.005
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.08729,
-                                                      "EUR/NTD":  35.8811,
-                                                      "USD/NTD":  32.997
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0821,
-                                                    "EUR/NTD":  35.727,
-                                                    "USD/NTD":  32.964
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-11",
-                        "fetchedAt":  "2026-12-11 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0761,
-                                                     "EUR/NTD":  35.583,
-                                                     "USD/NTD":  33.067
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0765,
-                                                   "EUR/NTD":  35.59,
-                                                   "USD/NTD":  33.075
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.07633,
-                                                      "EUR/NTD":  35.6058,
-                                                      "USD/NTD":  33.075
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.071,
-                                                    "EUR/NTD":  35.436,
-                                                    "USD/NTD":  33.036
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-14",
-                        "fetchedAt":  "2026-12-14 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0775,
-                                                     "EUR/NTD":  35.656,
-                                                     "USD/NTD":  33.092
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0781,
-                                                   "EUR/NTD":  35.68,
-                                                   "USD/NTD":  33.105
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.07755,
-                                                      "EUR/NTD":  35.6739,
-                                                      "USD/NTD":  33.102
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0725,
-                                                    "EUR/NTD":  35.517,
-                                                    "USD/NTD":  33.064
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-15",
-                        "fetchedAt":  "2026-12-15 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0728,
-                                                     "EUR/NTD":  35.456,
-                                                     "USD/NTD":  33.05
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0736,
-                                                   "EUR/NTD":  35.51,
-                                                   "USD/NTD":  33.095
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.07302,
-                                                      "EUR/NTD":  35.5128,
-                                                      "USD/NTD":  33.092
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0679,
-                                                    "EUR/NTD":  35.317,
-                                                    "USD/NTD":  33.028
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-16",
-                        "fetchedAt":  "2026-12-16 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0751,
-                                                     "EUR/NTD":  35.628,
-                                                     "USD/NTD":  33.14
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.076,
-                                                   "EUR/NTD":  35.65,
-                                                   "USD/NTD":  33.16
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.0751,
-                                                      "EUR/NTD":  35.6471,
-                                                      "USD/NTD":  33.151
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0701,
-                                                    "EUR/NTD":  35.494,
-                                                    "USD/NTD":  33.12
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-17",
-                        "fetchedAt":  "2026-12-17 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0666,
-                                                     "EUR/NTD":  35.272,
-                                                     "USD/NTD":  33.07
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.673,
-                                                   "EUR/NTD":  35.31,
-                                                   "USD/NTD":  33.085
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.06696,
-                                                      "EUR/NTD":  35.2986,
-                                                      "USD/NTD":  33.082
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0615,
-                                                    "EUR/NTD":  35.124,
-                                                    "USD/NTD":  33.038
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-18",
-                        "fetchedAt":  "2026-12-18 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0725,
-                                                     "EUR/NTD":  35.594,
-                                                     "USD/NTD":  33.065
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.731,
-                                                   "EUR/NTD":  35.48,
-                                                   "USD/NTD":  33.086
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.07273,
-                                                      "EUR/NTD":  35.4797,
-                                                      "USD/NTD":  33.067
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0672,
-                                                    "EUR/NTD":  35.312,
-                                                    "USD/NTD":  33.037
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-21",
-                        "fetchedAt":  "2026-12-21 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.067,
-                                                     "EUR/NTD":  35.34,
-                                                     "USD/NTD":  33.083
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0684,
-                                                   "EUR/NTD":  35.33,
-                                                   "USD/NTD":  33.083
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.06753,
-                                                      "EUR/NTD":  35.3203,
-                                                      "USD/NTD":  33.08
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0627,
-                                                    "EUR/NTD":  35.174,
-                                                    "USD/NTD":  33.05
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-22",
-                        "fetchedAt":  "2026-12-22 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.069,
-                                                     "EUR/NTD":  35.319,
-                                                     "USD/NTD":  33.04
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.069,
-                                                   "EUR/NTD":  35.31,
-                                                   "USD/NTD":  33.037
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.06858,
-                                                      "EUR/NTD":  35.3148,
-                                                      "USD/NTD":  33.043
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0635,
-                                                    "EUR/NTD":  35.142,
-                                                    "USD/NTD":  32.995
-                                                }
-                                  }
-                    },
-                    {
-                        "date":  "2026-12-23",
-                        "fetchedAt":  "2026-12-23 09:00:00",
-                        "banks":  {
-                                      "cathay":  {
-                                                     "EUR/USD":  1.0693,
-                                                     "EUR/NTD":  35.403,
-                                                     "USD/NTD":  33.109
-                                                 },
-                                      "esun":  {
-                                                   "EUR/USD":  1.0693,
-                                                   "EUR/NTD":  35.4,
-                                                   "USD/NTD":  33.111
-                                               },
-                                      "sinopac":  {
-                                                      "EUR/USD":  1.06863,
-                                                      "EUR/NTD":  35.3869,
-                                                      "USD/NTD":  33.117
-                                                  },
-                                      "first":  {
-                                                    "EUR/USD":  1.0636,
-                                                    "EUR/NTD":  35.23,
-                                                    "USD/NTD":  32.072
-                                                }
-                                  }
-                    }
-                ]
+  "fetchedAt": "2026-12-24 14:56:28",
+  "trigger": "schedule",
+  "lastScheduledDate": "2026-12-24",
+  "nextAutoUpdate": "2026-12-25 09:00",
+  "history": [
+    {
+      "date": "2026-12-01",
+      "fetchedAt": "2026-12-01 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.088,
+          "EUR/NTD": 35.812,
+          "USD/NTD": 32.916
+        },
+        "esun": {
+          "EUR/USD": 1.0885,
+          "EUR/NTD": 35.81,
+          "USD/NTD": 32.92
+        },
+        "sinopac": {
+          "EUR/USD": 1.08801,
+          "EUR/NTD": 35.8159,
+          "USD/NTD": 32.914
+        },
+        "first": {
+          "EUR/USD": 1.0828,
+          "EUR/NTD": 35.666,
+          "USD/NTD": 32.886
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "fetchedAt": "2026-12-02 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.085,
+          "EUR/NTD": 35.718,
+          "USD/NTD": 32.92
+        },
+        "esun": {
+          "EUR/USD": 1.0854,
+          "EUR/NTD": 35.73,
+          "USD/NTD": 32.93
+        },
+        "sinopac": {
+          "EUR/USD": 1.08461,
+          "EUR/NTD": 35.718,
+          "USD/NTD": 32.927
+        },
+        "first": {
+          "EUR/USD": 1.0795,
+          "EUR/NTD": 35.571,
+          "USD/NTD": 32.9
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "fetchedAt": "2026-12-03 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0818,
+          "EUR/NTD": 35.679,
+          "USD/NTD": 32.985
+        },
+        "esun": {
+          "EUR/USD": 1.082,
+          "EUR/NTD": 35.67,
+          "USD/NTD": 32.987
+        },
+        "sinopac": {
+          "EUR/USD": 1.08165,
+          "EUR/NTD": 35.6846,
+          "USD/NTD": 32.984
+        },
+        "first": {
+          "EUR/USD": 1.0771,
+          "EUR/NTD": 35.555,
+          "USD/NTD": 32.958
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "fetchedAt": "2026-12-04 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.08,
+          "EUR/NTD": 35.535,
+          "USD/NTD": 32.903
+        },
+        "esun": {
+          "EUR/USD": 1.0798,
+          "EUR/NTD": 35.57,
+          "USD/NTD": 32.93
+        },
+        "sinopac": {
+          "EUR/USD": 1.07996,
+          "EUR/NTD": 35.5639,
+          "USD/NTD": 32.929
+        },
+        "first": {
+          "EUR/USD": 1.0747,
+          "EUR/NTD": 35.402,
+          "USD/NTD": 32.89
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "fetchedAt": "2026-12-07 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0822,
+          "EUR/NTD": 35.709,
+          "USD/NTD": 33
+        },
+        "esun": {
+          "EUR/USD": 1.0828,
+          "EUR/NTD": 35.72,
+          "USD/NTD": 33.01
+        },
+        "sinopac": {
+          "EUR/USD": 1.08221,
+          "EUR/NTD": 35.7251,
+          "USD/NTD": 33.008
+        },
+        "first": {
+          "EUR/USD": 1.0771,
+          "EUR/NTD": 35.568,
+          "USD/NTD": 32.966
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "fetchedAt": "2026-12-08 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.086,
+          "EUR/NTD": 35.778,
+          "USD/NTD": 32.945
+        },
+        "esun": {
+          "EUR/USD": 1.0869,
+          "EUR/NTD": 35.83,
+          "USD/NTD": 32.957
+        },
+        "sinopac": {
+          "EUR/USD": 1.08596,
+          "EUR/NTD": 35.7826,
+          "USD/NTD": 32.947
+        },
+        "first": {
+          "EUR/USD": 1.0812,
+          "EUR/NTD": 35.649,
+          "USD/NTD": 32.923
+        }
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "fetchedAt": "2026-12-09 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.085,
+          "EUR/NTD": 35.788,
+          "USD/NTD": 32.985
+        },
+        "esun": {
+          "EUR/USD": 1.0862,
+          "EUR/NTD": 35.82,
+          "USD/NTD": 32.985
+        },
+        "sinopac": {
+          "EUR/USD": 1.08517,
+          "EUR/NTD": 35.7931,
+          "USD/NTD": 32.977
+        },
+        "first": {
+          "EUR/USD": 1.08,
+          "EUR/NTD": 35.619,
+          "USD/NTD": 32.93
+        }
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "fetchedAt": "2026-12-10 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0869,
+          "EUR/NTD": 35.841,
+          "USD/NTD": 32.976
+        },
+        "esun": {
+          "EUR/USD": 1.0882,
+          "EUR/NTD": 35.92,
+          "USD/NTD": 33.005
+        },
+        "sinopac": {
+          "EUR/USD": 1.08729,
+          "EUR/NTD": 35.8811,
+          "USD/NTD": 32.997
+        },
+        "first": {
+          "EUR/USD": 1.0821,
+          "EUR/NTD": 35.727,
+          "USD/NTD": 32.964
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "fetchedAt": "2026-12-11 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0761,
+          "EUR/NTD": 35.583,
+          "USD/NTD": 33.067
+        },
+        "esun": {
+          "EUR/USD": 1.0765,
+          "EUR/NTD": 35.59,
+          "USD/NTD": 33.075
+        },
+        "sinopac": {
+          "EUR/USD": 1.07633,
+          "EUR/NTD": 35.6058,
+          "USD/NTD": 33.075
+        },
+        "first": {
+          "EUR/USD": 1.071,
+          "EUR/NTD": 35.436,
+          "USD/NTD": 33.036
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "fetchedAt": "2026-12-14 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0775,
+          "EUR/NTD": 35.656,
+          "USD/NTD": 33.092
+        },
+        "esun": {
+          "EUR/USD": 1.0781,
+          "EUR/NTD": 35.68,
+          "USD/NTD": 33.105
+        },
+        "sinopac": {
+          "EUR/USD": 1.07755,
+          "EUR/NTD": 35.6739,
+          "USD/NTD": 33.102
+        },
+        "first": {
+          "EUR/USD": 1.0725,
+          "EUR/NTD": 35.517,
+          "USD/NTD": 33.064
+        }
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "fetchedAt": "2026-12-15 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0728,
+          "EUR/NTD": 35.456,
+          "USD/NTD": 33.05
+        },
+        "esun": {
+          "EUR/USD": 1.0736,
+          "EUR/NTD": 35.51,
+          "USD/NTD": 33.095
+        },
+        "sinopac": {
+          "EUR/USD": 1.07302,
+          "EUR/NTD": 35.5128,
+          "USD/NTD": 33.092
+        },
+        "first": {
+          "EUR/USD": 1.0679,
+          "EUR/NTD": 35.317,
+          "USD/NTD": 33.028
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "fetchedAt": "2026-12-16 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0751,
+          "EUR/NTD": 35.628,
+          "USD/NTD": 33.14
+        },
+        "esun": {
+          "EUR/USD": 1.076,
+          "EUR/NTD": 35.65,
+          "USD/NTD": 33.16
+        },
+        "sinopac": {
+          "EUR/USD": 1.0751,
+          "EUR/NTD": 35.6471,
+          "USD/NTD": 33.151
+        },
+        "first": {
+          "EUR/USD": 1.0701,
+          "EUR/NTD": 35.494,
+          "USD/NTD": 33.12
+        }
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "fetchedAt": "2026-12-17 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0666,
+          "EUR/NTD": 35.272,
+          "USD/NTD": 33.07
+        },
+        "esun": {
+          "EUR/USD": 1.673,
+          "EUR/NTD": 35.31,
+          "USD/NTD": 33.085
+        },
+        "sinopac": {
+          "EUR/USD": 1.06696,
+          "EUR/NTD": 35.2986,
+          "USD/NTD": 33.082
+        },
+        "first": {
+          "EUR/USD": 1.0615,
+          "EUR/NTD": 35.124,
+          "USD/NTD": 33.038
+        }
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "fetchedAt": "2026-12-18 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0725,
+          "EUR/NTD": 35.594,
+          "USD/NTD": 33.065
+        },
+        "esun": {
+          "EUR/USD": 1.731,
+          "EUR/NTD": 35.48,
+          "USD/NTD": 33.086
+        },
+        "sinopac": {
+          "EUR/USD": 1.07273,
+          "EUR/NTD": 35.4797,
+          "USD/NTD": 33.067
+        },
+        "first": {
+          "EUR/USD": 1.0672,
+          "EUR/NTD": 35.312,
+          "USD/NTD": 33.037
+        }
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "fetchedAt": "2026-12-21 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.067,
+          "EUR/NTD": 35.34,
+          "USD/NTD": 33.083
+        },
+        "esun": {
+          "EUR/USD": 1.0684,
+          "EUR/NTD": 35.33,
+          "USD/NTD": 33.083
+        },
+        "sinopac": {
+          "EUR/USD": 1.06753,
+          "EUR/NTD": 35.3203,
+          "USD/NTD": 33.08
+        },
+        "first": {
+          "EUR/USD": 1.0627,
+          "EUR/NTD": 35.174,
+          "USD/NTD": 33.05
+        }
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "fetchedAt": "2026-12-22 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.069,
+          "EUR/NTD": 35.319,
+          "USD/NTD": 33.04
+        },
+        "esun": {
+          "EUR/USD": 1.069,
+          "EUR/NTD": 35.31,
+          "USD/NTD": 33.037
+        },
+        "sinopac": {
+          "EUR/USD": 1.06858,
+          "EUR/NTD": 35.3148,
+          "USD/NTD": 33.043
+        },
+        "first": {
+          "EUR/USD": 1.0635,
+          "EUR/NTD": 35.142,
+          "USD/NTD": 32.995
+        }
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "fetchedAt": "2026-12-23 09:00:00",
+      "banks": {
+        "cathay": {
+          "EUR/USD": 1.0693,
+          "EUR/NTD": 35.403,
+          "USD/NTD": 33.109
+        },
+        "esun": {
+          "EUR/USD": 1.0693,
+          "EUR/NTD": 35.4,
+          "USD/NTD": 33.111
+        },
+        "sinopac": {
+          "EUR/USD": 1.06863,
+          "EUR/NTD": 35.3869,
+          "USD/NTD": 33.117
+        },
+        "first": {
+          "EUR/USD": 1.0636,
+          "EUR/NTD": 35.23,
+          "USD/NTD": 32.072
+        }
+      }
+    }
+  ],
+  "banks": [
+    {
+      "id": "cathay",
+      "name": "國泰世華銀行",
+      "basis": "數位通路優惠",
+      "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
+      "quotedAt": "2026-12-24 14:56:25",
+      "error": null,
+      "pairs": {
+        "USD/NTD": {
+          "buy": 33.05,
+          "sell": 33.09,
+          "mid": 33.07
+        },
+        "EUR/NTD": {
+          "buy": 35.2,
+          "sell": 35.48,
+          "mid": 35.34
+        },
+        "EUR/USD": {
+          "buy": 1.073525,
+          "sell": 1.063765,
+          "mid": 1.068642
+        }
+      }
+    },
+    {
+      "id": "esun",
+      "name": "玉山銀行",
+      "basis": "網銀/App優惠",
+      "sourceUrl": "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
+      "quotedAt": "2026-12-24 14:56:00",
+      "error": null,
+      "pairs": {
+        "USD/NTD": {
+          "buy": 33.041,
+          "sell": 33.079,
+          "mid": 33.06
+        },
+        "EUR/NTD": {
+          "buy": 35.26,
+          "sell": 35.42,
+          "mid": 35.34
+        },
+        "EUR/USD": {
+          "buy": 1.072001,
+          "sell": 1.065933,
+          "mid": 1.068966
+        }
+      }
+    },
+    {
+      "id": "sinopac",
+      "name": "永豐銀行",
+      "basis": "網銀優惠",
+      "sourceUrl": "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
+      "quotedAt": "2026-12-24 14:55:37",
+      "error": null,
+      "pairs": {
+        "USD/NTD": {
+          "buy": 33.019,
+          "sell": 33.093,
+          "mid": 33.056
+        },
+        "EUR/NTD": {
+          "buy": 35.1529,
+          "sell": 35.4665,
+          "mid": 35.3097
+        },
+        "EUR/USD": {
+          "buy": 1.074124,
+          "sell": 1.062246,
+          "mid": 1.068178
+        }
+      }
+    },
+    {
+      "id": "first",
+      "name": "第一銀行",
+      "basis": "數位通路優惠",
+      "sourceUrl": "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none",
+      "quotedAt": "2026-12-24 14:55:44",
+      "error": null,
+      "pairs": {
+        "USD/NTD": {
+          "buy": 33.041,
+          "sell": 33.081,
+          "mid": 33.061
+        },
+        "EUR/NTD": {
+          "buy": 35.173,
+          "sell": 35.473,
+          "mid": 35.323
+        },
+        "EUR/USD": {
+          "buy": 1.073606,
+          "sell": 1.063239,
+          "mid": 1.068419
+        }
+      }
+    }
+  ],
+  "empty": false
 }
