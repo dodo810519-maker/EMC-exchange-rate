@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-25 15:15:58",
+  "fetchedAt": "2026-12-26 14:54:03",
   "trigger": "schedule",
-  "lastScheduledDate": "2026-12-25",
-  "nextAutoUpdate": "2026-12-26 09:00",
+  "lastScheduledDate": "2026-12-26",
+  "nextAutoUpdate": "2026-12-27 09:00",
   "history": [
     {
       "date": "2026-12-01",
@@ -453,7 +453,7 @@
       "name": "國泰世華銀行",
       "basis": "數位通路優惠",
       "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
-      "quotedAt": "2026-12-25 15:15:54",
+      "quotedAt": "2026-12-26 14:53:59",
       "error": null,
       "pairs": {
         "USD/NTD": {
