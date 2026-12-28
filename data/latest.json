@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-27 14:46:12",
+  "fetchedAt": "2026-12-28 15:38:09",
   "trigger": "schedule",
-  "lastScheduledDate": "2026-12-27",
-  "nextAutoUpdate": "2026-12-28 09:00",
+  "lastScheduledDate": "2026-12-28",
+  "nextAutoUpdate": "2026-12-29 09:00",
   "history": [
     {
       "date": "2026-12-01",
@@ -453,23 +453,23 @@
       "name": "國泰世華銀行",
       "basis": "數位通路優惠",
       "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
-      "quotedAt": "2026-12-27 14:46:08",
+      "quotedAt": "2026-12-28 15:38:05",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 32.99,
-          "sell": 33.13,
-          "mid": 33.06
+          "buy": 33.02,
+          "sell": 33.06,
+          "mid": 33.04
         },
         "EUR/NTD": {
-          "buy": 35.22,
-          "sell": 35.6,
-          "mid": 35.41
+          "buy": 35.17,
+          "sell": 35.45,
+          "mid": 35.31
         },
         "EUR/USD": {
-          "buy": 1.079115,
-          "sell": 1.063085,
-          "mid": 1.071083
+          "buy": 1.073592,
+          "sell": 1.063823,
+          "mid": 1.068705
         }
       }
     },
@@ -478,23 +478,23 @@
       "name": "玉山銀行",
       "basis": "網銀/App優惠",
       "sourceUrl": "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
-      "quotedAt": "2026-12-24 14:56:00",
-      "error": "這次更新失敗，以下仍是上次成功的牌告。找不到玉山 USD 網銀優惠匯率",
+      "quotedAt": "2026-12-28 15:37:40",
+      "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.041,
-          "sell": 33.079,
-          "mid": 33.06
+          "buy": 33.031,
+          "sell": 33.069,
+          "mid": 33.05
         },
         "EUR/NTD": {
-          "buy": 35.26,
-          "sell": 35.42,
-          "mid": 35.34
+          "buy": 35.25,
+          "sell": 35.41,
+          "mid": 35.33
         },
         "EUR/USD": {
-          "buy": 1.072001,
-          "sell": 1.065933,
-          "mid": 1.068966
+          "buy": 1.072023,
+          "sell": 1.065953,
+          "mid": 1.068986
         }
       }
     },
@@ -503,23 +503,23 @@
       "name": "永豐銀行",
       "basis": "網銀優惠",
       "sourceUrl": "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
-      "quotedAt": "2026-12-24 15:30:37",
+      "quotedAt": "2026-12-28 15:30:38",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.011,
-          "sell": 33.09,
-          "mid": 33.0505
+          "buy": 32.987,
+          "sell": 33.062,
+          "mid": 33.0245
         },
         "EUR/NTD": {
-          "buy": 35.1476,
-          "sell": 35.4666,
-          "mid": 35.3071
+          "buy": 35.1247,
+          "sell": 35.4393,
+          "mid": 35.282
         },
         "EUR/USD": {
-          "buy": 1.074387,
-          "sell": 1.062182,
-          "mid": 1.068277
+          "buy": 1.074341,
+          "sell": 1.062389,
+          "mid": 1.068358
         }
       }
     },
@@ -528,23 +528,23 @@
       "name": "第一銀行",
       "basis": "數位通路優惠",
       "sourceUrl": "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none",
-      "quotedAt": "2026-12-24 16:03:37",
+      "quotedAt": "2026-12-28 15:37:42",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.03,
-          "sell": 33.07,
-          "mid": 33.05
+          "buy": 33.015,
+          "sell": 33.055,
+          "mid": 33.035
         },
         "EUR/NTD": {
-          "buy": 35.167,
-          "sell": 35.467,
-          "mid": 35.317
+          "buy": 35.156,
+          "sell": 35.456,
+          "mid": 35.306
         },
         "EUR/USD": {
-          "buy": 1.073781,
-          "sell": 1.063411,
-          "mid": 1.068593
+          "buy": 1.073936,
+          "sell": 1.063561,
+          "mid": 1.068745
         }
       }
     }
