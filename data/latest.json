@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-31 15:35:40",
+  "fetchedAt": "2027-01-01 15:48:40",
   "trigger": "schedule",
-  "lastScheduledDate": "2026-12-31",
-  "nextAutoUpdate": "2027-01-01 09:00",
+  "lastScheduledDate": "2027-01-01",
+  "nextAutoUpdate": "2027-01-02 09:00",
   "history": [
     {
       "date": "2026-12-01",
@@ -453,23 +453,23 @@
       "name": "國泰世華銀行",
       "basis": "數位通路優惠",
       "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
-      "quotedAt": "2026-12-31 15:35:36",
+      "quotedAt": "2027-01-01 15:48:24",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.11,
-          "sell": 33.15,
-          "mid": 33.13
+          "buy": 33.04,
+          "sell": 33.18,
+          "mid": 33.11
         },
         "EUR/NTD": {
-          "buy": 34.92,
-          "sell": 35.2,
-          "mid": 35.06
+          "buy": 34.73,
+          "sell": 35.11,
+          "mid": 34.92
         },
         "EUR/USD": {
-          "buy": 1.063123,
-          "sell": 1.053394,
-          "mid": 1.058255
+          "buy": 1.062651,
+          "sell": 1.046715,
+          "mid": 1.054666
         }
       }
     },
@@ -479,7 +479,7 @@
       "basis": "網銀/App優惠",
       "sourceUrl": "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates",
       "quotedAt": "2026-12-31 15:35:00",
-      "error": null,
+      "error": "這次更新失敗，以下仍是上次成功的牌告。找不到玉山 USD 網銀優惠匯率",
       "pairs": {
         "USD/NTD": {
           "buy": 33.091,
@@ -504,7 +504,7 @@
       "basis": "網銀優惠",
       "sourceUrl": "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
       "quotedAt": "2026-12-31 15:30:37",
-      "error": null,
+      "error": "這次更新失敗，以下仍是上次成功的牌告。<urlopen error [Errno 111] Connection refused>",
       "pairs": {
         "USD/NTD": {
           "buy": 33.055,
@@ -528,23 +528,23 @@
       "name": "第一銀行",
       "basis": "數位通路優惠",
       "sourceUrl": "https://ibank.firstbank.com.tw/NetBank/7/0201.html?sh=none",
-      "quotedAt": "2026-12-31 15:34:42",
+      "quotedAt": "2026-12-31 16:04:15",
       "error": null,
       "pairs": {
         "USD/NTD": {
-          "buy": 33.095,
-          "sell": 33.135,
-          "mid": 33.115
+          "buy": 33.08,
+          "sell": 33.12,
+          "mid": 33.1
         },
         "EUR/NTD": {
-          "buy": 34.895,
-          "sell": 35.195,
-          "mid": 35.045
+          "buy": 34.8,
+          "sell": 35.1,
+          "mid": 34.95
         },
         "EUR/USD": {
-          "buy": 1.063454,
-          "sell": 1.053116,
-          "mid": 1.058282
+          "buy": 1.061064,
+          "sell": 1.050725,
+          "mid": 1.055891
         }
       }
     }
