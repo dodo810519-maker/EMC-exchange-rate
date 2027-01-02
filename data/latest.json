@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2027-01-01 15:48:40",
+  "fetchedAt": "2027-01-02 15:24:47",
   "trigger": "schedule",
-  "lastScheduledDate": "2027-01-01",
-  "nextAutoUpdate": "2027-01-02 09:00",
+  "lastScheduledDate": "2027-01-02",
+  "nextAutoUpdate": "2027-01-03 09:00",
   "history": [
     {
       "date": "2026-12-01",
@@ -453,7 +453,7 @@
       "name": "國泰世華銀行",
       "basis": "數位通路優惠",
       "sourceUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-billboard/",
-      "quotedAt": "2027-01-01 15:48:24",
+      "quotedAt": "2027-01-02 15:24:32",
       "error": null,
       "pairs": {
         "USD/NTD": {
@@ -504,7 +504,7 @@
       "basis": "網銀優惠",
       "sourceUrl": "https://bank.sinopac.com/mma8/bank/html/rate/bank_ExchangeRate.html",
       "quotedAt": "2026-12-31 15:30:37",
-      "error": "這次更新失敗，以下仍是上次成功的牌告。<urlopen error [Errno 111] Connection refused>",
+      "error": "這次更新失敗，以下仍是上次成功的牌告。Expecting value: line 1 column 1 (char 0)",
       "pairs": {
         "USD/NTD": {
           "buy": 33.055,
